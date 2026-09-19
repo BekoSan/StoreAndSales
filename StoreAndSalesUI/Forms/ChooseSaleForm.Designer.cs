@@ -28,13 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             this.salesListGroupBox = new System.Windows.Forms.GroupBox();
             this.loadingLabel = new System.Windows.Forms.Label();
             this.salesDataGridView = new System.Windows.Forms.DataGridView();
@@ -51,15 +51,15 @@
             this.dateToLabel = new System.Windows.Forms.Label();
             this.dateToDateTimePicker = new System.Windows.Forms.DateTimePicker();
             this.periodTotalCostStatusStrip = new System.Windows.Forms.StatusStrip();
+            this.cashToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
+            this.cashToolStripStatusValueLabel = new System.Windows.Forms.ToolStripStatusLabel();
+            this.bankakToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
+            this.bankakToolStripStatusValueLabel = new System.Windows.Forms.ToolStripStatusLabel();
+            this.sepratorToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.periodTotalTextToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.periodTotalValueToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.customerNameLabel = new System.Windows.Forms.Label();
             this.customerNameTextBox = new System.Windows.Forms.TextBox();
-            this.bankakToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.bankakToolStripStatusValueLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.cashToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.cashToolStripStatusValueLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.sepratorToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.salesListGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.salesDataGridView)).BeginInit();
             this.periodTotalCostStatusStrip.SuspendLayout();
@@ -72,7 +72,7 @@
             this.salesListGroupBox.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
             this.salesListGroupBox.Location = new System.Drawing.Point(0, 134);
             this.salesListGroupBox.Name = "salesListGroupBox";
-            this.salesListGroupBox.Size = new System.Drawing.Size(939, 435);
+            this.salesListGroupBox.Size = new System.Drawing.Size(1117, 435);
             this.salesListGroupBox.TabIndex = 9;
             this.salesListGroupBox.TabStop = false;
             this.salesListGroupBox.Text = "فواتير المبيعات";
@@ -80,7 +80,7 @@
             // loadingLabel
             // 
             this.loadingLabel.AutoSize = true;
-            this.loadingLabel.Location = new System.Drawing.Point(410, 171);
+            this.loadingLabel.Location = new System.Drawing.Point(499, 171);
             this.loadingLabel.Name = "loadingLabel";
             this.loadingLabel.Size = new System.Drawing.Size(119, 22);
             this.loadingLabel.TabIndex = 2;
@@ -97,14 +97,14 @@
             this.salesDataGridView.BackgroundColor = System.Drawing.Color.White;
             this.salesDataGridView.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.salesDataGridView.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.salesDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.salesDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.salesDataGridView.ColumnHeadersHeight = 29;
             this.salesDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.salesDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -124,13 +124,13 @@
             this.salesDataGridView.RowHeadersVisible = false;
             this.salesDataGridView.RowHeadersWidth = 51;
             this.salesDataGridView.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dataGridViewCellStyle21.Font = new System.Drawing.Font("Arial", 10F);
-            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.Color.Black;
-            this.salesDataGridView.RowsDefaultCellStyle = dataGridViewCellStyle21;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Arial", 10F);
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.Black;
+            this.salesDataGridView.RowsDefaultCellStyle = dataGridViewCellStyle14;
             this.salesDataGridView.RowTemplate.Height = 24;
             this.salesDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.salesDataGridView.Size = new System.Drawing.Size(933, 407);
+            this.salesDataGridView.Size = new System.Drawing.Size(1111, 407);
             this.salesDataGridView.TabIndex = 0;
             this.salesDataGridView.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.salesDataGridView_CellContentClick);
             this.salesDataGridView.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.salesDataGridView_CellFormatting);
@@ -141,10 +141,10 @@
             // selectColumn
             // 
             this.selectColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Arial", 10F);
-            dataGridViewCellStyle16.NullValue = "إختيار";
-            this.selectColumn.DefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Arial", 10F);
+            dataGridViewCellStyle9.NullValue = "إختيار";
+            this.selectColumn.DefaultCellStyle = dataGridViewCellStyle9;
             this.selectColumn.HeaderText = "";
             this.selectColumn.MinimumWidth = 6;
             this.selectColumn.Name = "selectColumn";
@@ -155,9 +155,9 @@
             // 
             this.customerNameColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.customerNameColumn.DataPropertyName = "CustomerName";
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.customerNameColumn.DefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.customerNameColumn.DefaultCellStyle = dataGridViewCellStyle10;
             this.customerNameColumn.HeaderText = "إسم العميــل";
             this.customerNameColumn.MinimumWidth = 6;
             this.customerNameColumn.Name = "customerNameColumn";
@@ -168,9 +168,9 @@
             // 
             this.purchaseDateColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.purchaseDateColumn.DataPropertyName = "SaleDate";
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle18.Format = "d";
-            this.purchaseDateColumn.DefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle11.Format = "d";
+            this.purchaseDateColumn.DefaultCellStyle = dataGridViewCellStyle11;
             this.purchaseDateColumn.HeaderText = "التاريخ";
             this.purchaseDateColumn.MinimumWidth = 6;
             this.purchaseDateColumn.Name = "purchaseDateColumn";
@@ -180,9 +180,9 @@
             // totalColumn
             // 
             this.totalColumn.DataPropertyName = "Total";
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle19.Format = "N";
-            this.totalColumn.DefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle12.Format = "N";
+            this.totalColumn.DefaultCellStyle = dataGridViewCellStyle12;
             this.totalColumn.HeaderText = "الإجمالي";
             this.totalColumn.MinimumWidth = 6;
             this.totalColumn.Name = "totalColumn";
@@ -191,9 +191,9 @@
             // disscountColumn
             // 
             this.disscountColumn.DataPropertyName = "Disscount";
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle20.Format = "N";
-            this.disscountColumn.DefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle13.Format = "N";
+            this.disscountColumn.DefaultCellStyle = dataGridViewCellStyle13;
             this.disscountColumn.HeaderText = "الخصم";
             this.disscountColumn.MinimumWidth = 6;
             this.disscountColumn.Name = "disscountColumn";
@@ -222,7 +222,7 @@
             // 
             this.titleLabel.AutoSize = true;
             this.titleLabel.Font = new System.Drawing.Font("Arial", 25F);
-            this.titleLabel.Location = new System.Drawing.Point(318, 12);
+            this.titleLabel.Location = new System.Drawing.Point(407, 12);
             this.titleLabel.Name = "titleLabel";
             this.titleLabel.Size = new System.Drawing.Size(302, 47);
             this.titleLabel.TabIndex = 10;
@@ -233,7 +233,7 @@
             this.dateFromDateTimePicker.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dateFromDateTimePicker.CustomFormat = "dd/MM/yyyy";
             this.dateFromDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateFromDateTimePicker.Location = new System.Drawing.Point(483, 106);
+            this.dateFromDateTimePicker.Location = new System.Drawing.Point(572, 104);
             this.dateFromDateTimePicker.Name = "dateFromDateTimePicker";
             this.dateFromDateTimePicker.ShowUpDown = true;
             this.dateFromDateTimePicker.Size = new System.Drawing.Size(132, 29);
@@ -245,7 +245,7 @@
             this.dateFromLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dateFromLabel.AutoSize = true;
             this.dateFromLabel.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
-            this.dateFromLabel.Location = new System.Drawing.Point(414, 109);
+            this.dateFromLabel.Location = new System.Drawing.Point(503, 107);
             this.dateFromLabel.Name = "dateFromLabel";
             this.dateFromLabel.Size = new System.Drawing.Size(79, 22);
             this.dateFromLabel.TabIndex = 12;
@@ -256,7 +256,7 @@
             this.dateToLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dateToLabel.AutoSize = true;
             this.dateToLabel.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
-            this.dateToLabel.Location = new System.Drawing.Point(616, 109);
+            this.dateToLabel.Location = new System.Drawing.Point(705, 107);
             this.dateToLabel.Name = "dateToLabel";
             this.dateToLabel.Size = new System.Drawing.Size(79, 22);
             this.dateToLabel.TabIndex = 14;
@@ -267,7 +267,7 @@
             this.dateToDateTimePicker.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dateToDateTimePicker.CustomFormat = "dd/MM/yyyy";
             this.dateToDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateToDateTimePicker.Location = new System.Drawing.Point(689, 106);
+            this.dateToDateTimePicker.Location = new System.Drawing.Point(778, 104);
             this.dateToDateTimePicker.Name = "dateToDateTimePicker";
             this.dateToDateTimePicker.ShowUpDown = true;
             this.dateToDateTimePicker.Size = new System.Drawing.Size(132, 29);
@@ -286,12 +286,46 @@
             this.sepratorToolStripStatusLabel,
             this.periodTotalTextToolStripStatusLabel,
             this.periodTotalValueToolStripStatusLabel});
-            this.periodTotalCostStatusStrip.Location = new System.Drawing.Point(0, 572);
+            this.periodTotalCostStatusStrip.Location = new System.Drawing.Point(0, 594);
             this.periodTotalCostStatusStrip.Name = "periodTotalCostStatusStrip";
             this.periodTotalCostStatusStrip.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.periodTotalCostStatusStrip.Size = new System.Drawing.Size(939, 35);
+            this.periodTotalCostStatusStrip.Size = new System.Drawing.Size(1117, 35);
             this.periodTotalCostStatusStrip.TabIndex = 16;
             this.periodTotalCostStatusStrip.Text = "statusStrip1";
+            // 
+            // cashToolStripStatusLabel
+            // 
+            this.cashToolStripStatusLabel.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.cashToolStripStatusLabel.Name = "cashToolStripStatusLabel";
+            this.cashToolStripStatusLabel.Size = new System.Drawing.Size(54, 29);
+            this.cashToolStripStatusLabel.Text = "كاش :";
+            // 
+            // cashToolStripStatusValueLabel
+            // 
+            this.cashToolStripStatusValueLabel.Font = new System.Drawing.Font("Consolas", 15F, System.Drawing.FontStyle.Bold);
+            this.cashToolStripStatusValueLabel.Name = "cashToolStripStatusValueLabel";
+            this.cashToolStripStatusValueLabel.Size = new System.Drawing.Size(27, 29);
+            this.cashToolStripStatusValueLabel.Text = "0";
+            // 
+            // bankakToolStripStatusLabel
+            // 
+            this.bankakToolStripStatusLabel.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.bankakToolStripStatusLabel.Name = "bankakToolStripStatusLabel";
+            this.bankakToolStripStatusLabel.Size = new System.Drawing.Size(56, 29);
+            this.bankakToolStripStatusLabel.Text = "بنكك :";
+            // 
+            // bankakToolStripStatusValueLabel
+            // 
+            this.bankakToolStripStatusValueLabel.Font = new System.Drawing.Font("Consolas", 15F, System.Drawing.FontStyle.Bold);
+            this.bankakToolStripStatusValueLabel.Name = "bankakToolStripStatusValueLabel";
+            this.bankakToolStripStatusValueLabel.Size = new System.Drawing.Size(27, 29);
+            this.bankakToolStripStatusValueLabel.Text = "0";
+            // 
+            // sepratorToolStripStatusLabel
+            // 
+            this.sepratorToolStripStatusLabel.Name = "sepratorToolStripStatusLabel";
+            this.sepratorToolStripStatusLabel.Size = new System.Drawing.Size(53, 29);
+            this.sepratorToolStripStatusLabel.Text = "           ";
             // 
             // periodTotalTextToolStripStatusLabel
             // 
@@ -312,7 +346,7 @@
             this.customerNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.customerNameLabel.AutoSize = true;
             this.customerNameLabel.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
-            this.customerNameLabel.Location = new System.Drawing.Point(117, 109);
+            this.customerNameLabel.Location = new System.Drawing.Point(206, 107);
             this.customerNameLabel.Name = "customerNameLabel";
             this.customerNameLabel.Size = new System.Drawing.Size(87, 22);
             this.customerNameLabel.TabIndex = 19;
@@ -321,52 +355,18 @@
             // customerNameTextBox
             // 
             this.customerNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.customerNameTextBox.Location = new System.Drawing.Point(203, 106);
+            this.customerNameTextBox.Location = new System.Drawing.Point(292, 104);
             this.customerNameTextBox.Name = "customerNameTextBox";
             this.customerNameTextBox.Size = new System.Drawing.Size(205, 29);
             this.customerNameTextBox.TabIndex = 18;
             this.customerNameTextBox.TextChanged += new System.EventHandler(this.customerNameTextBox_TextChanged);
-            // 
-            // bankakToolStripStatusLabel
-            // 
-            this.bankakToolStripStatusLabel.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.bankakToolStripStatusLabel.Name = "bankakToolStripStatusLabel";
-            this.bankakToolStripStatusLabel.Size = new System.Drawing.Size(56, 29);
-            this.bankakToolStripStatusLabel.Text = "بنكك :";
-            // 
-            // bankakToolStripStatusValueLabel
-            // 
-            this.bankakToolStripStatusValueLabel.Font = new System.Drawing.Font("Consolas", 15F, System.Drawing.FontStyle.Bold);
-            this.bankakToolStripStatusValueLabel.Name = "bankakToolStripStatusValueLabel";
-            this.bankakToolStripStatusValueLabel.Size = new System.Drawing.Size(27, 29);
-            this.bankakToolStripStatusValueLabel.Text = "0";
-            // 
-            // cashToolStripStatusLabel
-            // 
-            this.cashToolStripStatusLabel.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.cashToolStripStatusLabel.Name = "cashToolStripStatusLabel";
-            this.cashToolStripStatusLabel.Size = new System.Drawing.Size(54, 29);
-            this.cashToolStripStatusLabel.Text = "كاش :";
-            // 
-            // cashToolStripStatusValueLabel
-            // 
-            this.cashToolStripStatusValueLabel.Font = new System.Drawing.Font("Consolas", 15F, System.Drawing.FontStyle.Bold);
-            this.cashToolStripStatusValueLabel.Name = "cashToolStripStatusValueLabel";
-            this.cashToolStripStatusValueLabel.Size = new System.Drawing.Size(27, 29);
-            this.cashToolStripStatusValueLabel.Text = "0";
-            // 
-            // sepratorToolStripStatusLabel
-            // 
-            this.sepratorToolStripStatusLabel.Name = "sepratorToolStripStatusLabel";
-            this.sepratorToolStripStatusLabel.Size = new System.Drawing.Size(53, 29);
-            this.sepratorToolStripStatusLabel.Text = "           ";
             // 
             // ChooseSaleForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(939, 607);
+            this.ClientSize = new System.Drawing.Size(1117, 629);
             this.Controls.Add(this.customerNameLabel);
             this.Controls.Add(this.customerNameTextBox);
             this.Controls.Add(this.periodTotalCostStatusStrip);

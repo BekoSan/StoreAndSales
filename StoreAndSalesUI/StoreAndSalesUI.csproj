@@ -42,10 +42,10 @@
     <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="FoxLearn.License">
-      <HintPath>..\..\AI Help\Forms\StoreAndSalesUI_Performance_Updated\StoreAndSales\StoreAndSalesUI\bin\Debug\FoxLearn.License.dll</HintPath>
+      <HintPath>..\..\AI Help\Forms\StoreAndSalesUI_Performance_Updated\StoreAndSales\StoreAndSalesUI\FoxLearn.License.dll</HintPath>
     </Reference>
     <Reference Include="MicroVisionTrailMaker">
-      <HintPath>..\..\AI Help\Forms\StoreAndSalesUI_Performance_Updated\StoreAndSales\StoreAndSalesUI\bin\Debug\MicroVisionTrailMaker.dll</HintPath>
+      <HintPath>..\..\AI Help\Forms\StoreAndSalesUI_Performance_Updated\StoreAndSales\StoreAndSalesUI\MicroVisionTrailMaker.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
@@ -98,6 +98,9 @@
     </Compile>
     <Compile Include="Forms\DatabaseAdminForm.Designer.cs">
       <DependentUpon>DatabaseAdminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ExportSalesPdfProgressForm.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\SaleReturnForm.cs">
       <SubType>Form</SubType>
@@ -188,6 +191,7 @@
     </Compile>
     <Compile Include="Helpers\Logger.cs" />
     <Compile Include="Helpers\LoginDataHelper.cs" />
+    <Compile Include="Helpers\SaleInvoicePdfExporter.cs" />
     <Compile Include="Helpers\StoreDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
