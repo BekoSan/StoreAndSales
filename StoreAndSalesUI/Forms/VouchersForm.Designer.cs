@@ -49,6 +49,8 @@
             this.invoicesLabel = new System.Windows.Forms.Label();
             this.peopleComboBox = new System.Windows.Forms.ComboBox();
             this.peopleLabel = new System.Windows.Forms.Label();
+            this.totalDebtsLabel = new System.Windows.Forms.Label();
+            this.totalDebtsValueLabel = new System.Windows.Forms.Label();
             this.saveButton = new System.Windows.Forms.Button();
             this.newButton = new System.Windows.Forms.Button();
             this.voucherDataGroupBox.SuspendLayout();
@@ -301,12 +303,32 @@
             this.peopleLabel.TabIndex = 24;
             this.peopleLabel.Text = "حساب السيد";
             // 
+            // totalDebtsLabel
+            // 
+            this.totalDebtsLabel.AutoSize = true;
+            this.totalDebtsLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.totalDebtsLabel.Location = new System.Drawing.Point(7, 715);
+            this.totalDebtsLabel.Name = "totalDebtsLabel";
+            this.totalDebtsLabel.Size = new System.Drawing.Size(129, 19);
+            this.totalDebtsLabel.TabIndex = 40;
+            this.totalDebtsLabel.Text = "إجمالي ديون العملاء:";
+            // 
+            // totalDebtsValueLabel
+            // 
+            this.totalDebtsValueLabel.AutoSize = true;
+            this.totalDebtsValueLabel.Font = new System.Drawing.Font("Consolas", 13F, System.Drawing.FontStyle.Bold);
+            this.totalDebtsValueLabel.Location = new System.Drawing.Point(272, 708);
+            this.totalDebtsValueLabel.Name = "totalDebtsValueLabel";
+            this.totalDebtsValueLabel.Size = new System.Drawing.Size(24, 26);
+            this.totalDebtsValueLabel.TabIndex = 41;
+            this.totalDebtsValueLabel.Text = "0";
+            // 
             // saveButton
             // 
             this.saveButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.saveButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.saveButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.saveButton.Location = new System.Drawing.Point(193, 712);
+            this.saveButton.Location = new System.Drawing.Point(193, 752);
             this.saveButton.Name = "saveButton";
             this.saveButton.Size = new System.Drawing.Size(103, 33);
             this.saveButton.TabIndex = 1;
@@ -319,7 +341,7 @@
             this.newButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.newButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.newButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.newButton.Location = new System.Drawing.Point(87, 711);
+            this.newButton.Location = new System.Drawing.Point(87, 751);
             this.newButton.Name = "newButton";
             this.newButton.Size = new System.Drawing.Size(103, 33);
             this.newButton.TabIndex = 3;
@@ -333,9 +355,11 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(403, 752);
+            this.ClientSize = new System.Drawing.Size(403, 792);
             this.Controls.Add(this.saveButton);
             this.Controls.Add(this.newButton);
+            this.Controls.Add(this.totalDebtsValueLabel);
+            this.Controls.Add(this.totalDebtsLabel);
             this.Controls.Add(this.voucherDataGroupBox);
             this.Controls.Add(this.supplierVocuherRadioButton);
             this.Controls.Add(this.customerVocuherRadioButton);
@@ -368,6 +392,8 @@
         private System.Windows.Forms.TextBox voucherIdTextBox;
         private System.Windows.Forms.ComboBox peopleComboBox;
         private System.Windows.Forms.Label peopleLabel;
+        private System.Windows.Forms.Label totalDebtsLabel;
+        private System.Windows.Forms.Label totalDebtsValueLabel;
         private System.Windows.Forms.ComboBox invoicesComboBox;
         private System.Windows.Forms.Label invoicesLabel;
         private System.Windows.Forms.Label amountLabel;

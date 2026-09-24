@@ -29,11 +29,11 @@ namespace StoreAndSalesUI.Forms
 
         #region Private Members
 
-        private readonly CustomerData  _customerData= new CustomerData();
+        private readonly CustomerData _customerData = new CustomerData();
         private List<Customer> _customers = new List<Customer>();
-        private readonly SupplierData  _supplierData  = new SupplierData();
+        private readonly SupplierData _supplierData = new SupplierData();
         private List<Supplier> _suppliers = new List<Supplier>();
-        private SaleData _saleData = new SaleData();    
+        private SaleData _saleData = new SaleData();
         private List<Sale> _saleInvoices = new List<Sale>();
         private PurchaseData _purchaseData = new PurchaseData();
         private List<Purchase> _purchaseInvoices = new List<Purchase>();
@@ -50,7 +50,7 @@ namespace StoreAndSalesUI.Forms
         #region Private Methods
 
 
-        private void LoadListData<T>(ComboBox comboBox,List<T>  list,string valueMember,string displayMember) 
+        private void LoadListData<T>(ComboBox comboBox, List<T> list, string valueMember, string displayMember)
         {
             comboBox.DataSource = null;
             comboBox.Items.Clear();
@@ -60,7 +60,7 @@ namespace StoreAndSalesUI.Forms
             comboBox.SelectedIndex = -1;
         }
 
-        private void GetFormData() 
+        private void GetFormData()
         {
             _customers = _customerData.GetAllCustomers();
             _suppliers = _supplierData.GetAllSuppliers();
@@ -68,13 +68,33 @@ namespace StoreAndSalesUI.Forms
             _purchaseInvoices = _purchaseData.GetAllPurchases();
         }
 
+        private void UpdateTotalDebts()
+        {
+            decimal totalDebts;
+            string personType;
+
+            if (customerVocuherRadioButton.Checked)
+            {
+                totalDebts = _customers.Where(customer => customer.Balance > 0).Sum(customer => customer.Balance);
+                personType = "العملاء";
+            }
+            else
+            {
+                totalDebts = _suppliers.Where(supplier => supplier.Balance > 0).Sum(supplier => supplier.Balance);
+                personType = "الموردين";
+            }
+
+            totalDebtsLabel.Text = $"إجمالي ديون {personType}:";
+            totalDebtsValueLabel.Text = totalDebts.ToString("#,0");
+        }
+
         private void LoadCustomerLists()
         {
-            peopleComboBox.SelectedIndexChanged-= peopleComboBox_SelectedIndexChanged;
+            peopleComboBox.SelectedIndexChanged -= peopleComboBox_SelectedIndexChanged;
             LoadListData(peopleComboBox, _customers, "Id", "CustomerName");
             peopleComboBox.SelectedIndexChanged += peopleComboBox_SelectedIndexChanged;
             invoicesComboBox.SelectedIndexChanged -= invoicesComboBox_SelectedIndexChanged;
-            LoadListData(invoicesComboBox, _saleInvoices , "Id", "Id");
+            LoadListData(invoicesComboBox, _saleInvoices, "Id", "Id");
             invoicesComboBox.SelectedIndexChanged += invoicesComboBox_SelectedIndexChanged;
         }
 
@@ -95,7 +115,7 @@ namespace StoreAndSalesUI.Forms
             if (customerVocuherRadioButton.Checked)
             {
                 int saleInvoiceId;
-                int.TryParse(invoicesComboBox.SelectedValue.ToString(),out saleInvoiceId);
+                int.TryParse(invoicesComboBox.SelectedValue.ToString(), out saleInvoiceId);
                 int customerId;
                 int.TryParse(peopleComboBox.SelectedValue.ToString(), out customerId);
                 decimal totalDisscount = _saleInvoices.Find(sale => sale.Id == saleInvoiceId).Disscount;
@@ -114,7 +134,7 @@ namespace StoreAndSalesUI.Forms
             }
         }
 
-        private void CalculateBalanceRemainingAmount() 
+        private void CalculateBalanceRemainingAmount()
         {
             if (peopleComboBox.SelectedIndex == -1) return;
             if (VoucherTypeComboBox.SelectedIndex == 3) return;
@@ -131,7 +151,7 @@ namespace StoreAndSalesUI.Forms
             }
         }
 
-        private void PreviewRemainingAmount(decimal amount) 
+        private void PreviewRemainingAmount(decimal amount)
         {
             remainingTotalTextBox.Text = amount.ToString("#,0");
         }
@@ -139,14 +159,14 @@ namespace StoreAndSalesUI.Forms
         private void CalculatePaid()
         {
             decimal paid;
-            decimal.TryParse(amountTextBox.Text,out paid);
+            decimal.TryParse(amountTextBox.Text, out paid);
             _remainAfterPaid = _remainingAmount - paid;
         }
 
-        private void LoadPersonInvoices(int personId) 
+        private void LoadPersonInvoices(int personId)
         {
 
-            if (customerVocuherRadioButton.Checked) 
+            if (customerVocuherRadioButton.Checked)
             {
                 List<Sale> customerInvoices = new List<Sale>();
                 customerInvoices = _saleInvoices.Where(sale => sale.CustomerId == personId && sale.Status == false).ToList();
@@ -166,7 +186,7 @@ namespace StoreAndSalesUI.Forms
             voucherIdTextBox.Text = (_voucherData.GetLastVoucherId() + 1).ToString();
         }
 
-        private void ClearForm() 
+        private void ClearForm()
         {
             LoadNextVoucherId();
             customerVocuherRadioButton.Checked = true;
@@ -180,10 +200,10 @@ namespace StoreAndSalesUI.Forms
             ShowHideViewInvoiceLabel();
             VoucherTypeComboBox.SelectedIndex = -1;
             remainingTotalTextBox.Clear();
-            amountTextBox.Clear(); 
+            amountTextBox.Clear();
         }
 
-        private void CollectData() 
+        private void CollectData()
         {
             if (peopleComboBox.SelectedIndex == -1) return;
             string vType = string.Empty;
@@ -216,10 +236,10 @@ namespace StoreAndSalesUI.Forms
             }
             else
             {
-                
+
                 _voucher = new Voucher()
                 {
-                    
+
                     VoucherType = vType,
                     SupplierId = peopleComboBox.SelectedValue.ToString().ParseToInt(),
                     Amount = amountTextBox.Text.ParseToDecimal(),
@@ -252,7 +272,7 @@ namespace StoreAndSalesUI.Forms
             }
             else if (invoicesComboBox.SelectedIndex == -1)
             {
-                if (!_isInvoice) 
+                if (!_isInvoice)
                 {
                     output = true;
                 }
@@ -262,7 +282,7 @@ namespace StoreAndSalesUI.Forms
                     output = false;
                     invoicesComboBox.Focus();
                 }
-               
+
             }
             else if (remainingTotalTextBox.Text.ParseToDecimal() < 0)
             {
@@ -280,12 +300,12 @@ namespace StoreAndSalesUI.Forms
 
             if (MessageBox.Show("سيتم تعديل الرصيد ، هل أنت متأكد؟", "رسالة تأكيد",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2) == DialogResult.No) output =false;
+                MessageBoxDefaultButton.Button2) == DialogResult.No) output = false;
 
             return output;
         }
 
-        private void Save() 
+        private void Save()
         {
             try
             {
@@ -301,7 +321,7 @@ namespace StoreAndSalesUI.Forms
 
                     if (_voucher.VoucherType.Equals("R") || _voucher.VoucherType.Equals("C"))
                         newBalance = currentBalance - amount;
-                    else 
+                    else
                         newBalance = currentBalance + amount;
 
                     _customerData.UpdateBalance(customerId, newBalance);
@@ -319,11 +339,11 @@ namespace StoreAndSalesUI.Forms
                 {
                     int supplierId = peopleComboBox.SelectedValue.ToString().ParseToInt();
                     decimal currentBalance = _suppliers.Find(c => c.Id == supplierId).Balance;
-                        
-                    
+
+
                     if (_voucher.VoucherType.Equals("R"))
                         newBalance = currentBalance + amount;
-                    else if (_voucher.VoucherType.Equals("P") || _voucher.VoucherType.Equals("C")) 
+                    else if (_voucher.VoucherType.Equals("P") || _voucher.VoucherType.Equals("C"))
                         newBalance = currentBalance - amount;
 
                     _supplierData.UpdateBalance(supplierId, newBalance);
@@ -339,6 +359,7 @@ namespace StoreAndSalesUI.Forms
 
                 }
                 LogVoucher(_voucher, newBalance);
+                UpdateTotalDebts();
                 MessageBox.Show("تم تحديث الرصيد بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             }
@@ -394,7 +415,7 @@ namespace StoreAndSalesUI.Forms
         }
 
 
-        private void ShowHideAccountDetailsLabel() 
+        private void ShowHideAccountDetailsLabel()
         {
             if (peopleComboBox.SelectedValue != null)
                 AccountDetailsLinkLabel.Visible = true;
@@ -414,33 +435,33 @@ namespace StoreAndSalesUI.Forms
         {
             int invoiceId = invoicesComboBox.SelectedValue.ToString().ParseToInt();
             bool status = remainingTotalTextBox.Text.ParseToDecimal() == 0 ? true : false;
-            if (customerVocuherRadioButton.Checked) 
+            if (customerVocuherRadioButton.Checked)
             {
                 _saleData.EditSaleStatus(invoiceId, status);
             }
             else
             {
-                _purchaseData.EditPurchaseStatus(invoiceId, status); 
+                _purchaseData.EditPurchaseStatus(invoiceId, status);
             }
         }
 
-        private void ResetAmountAndRemaining() 
+        private void ResetAmountAndRemaining()
         {
             amountTextBox.Clear();
             remainingTotalTextBox.Clear();
         }
-            
-        private void EnableDisableInvoices() 
+
+        private void EnableDisableInvoices()
         {
             if (VoucherTypeComboBox.SelectedIndex == -1) return;
-            _isInvoice = 
+            _isInvoice =
                 (VoucherTypeComboBox.SelectedIndex != 2 && VoucherTypeComboBox.SelectedIndex != 3)
-                ?  true : false;
+                ? true : false;
             invoicesComboBox.Enabled = _isInvoice;
             invoicesComboBox.SelectedIndex = -1;
         }
 
-        private void LogVoucher(Voucher voucher,decimal newBalance) 
+        private void LogVoucher(Voucher voucher, decimal newBalance)
         {
             string vouhcerLog = string.Empty;
 
@@ -456,7 +477,7 @@ namespace StoreAndSalesUI.Forms
                     vouhcerLog = $"تم إستلام مبلغ {string.Format(amountTextBox.Text, "#,0")} من ال{personText} {peopleComboBox.Text} ، الرصيد بعد العملية {newBalance.ToString("#,0")} ";
                     break;
                 case "P":
-                    vouhcerLog = $"تم سداد مبلغ {string.Format(amountTextBox.Text.ToString() , "#,0")} لل{personText} {peopleComboBox.Text} ، الرصيد بعد العملية {newBalance.ToString("#,0")} ";
+                    vouhcerLog = $"تم سداد مبلغ {string.Format(amountTextBox.Text.ToString(), "#,0")} لل{personText} {peopleComboBox.Text} ، الرصيد بعد العملية {newBalance.ToString("#,0")} ";
                     break;
                 case "C":
                     vouhcerLog = $"تمت عملية خصم نقدي بمبلغ {string.Format(amountTextBox.Text, "#,0")}  من ال{personText}  {peopleComboBox.Text}  ، الرصيد بعد العملية  {newBalance.ToString("#,0")} ";
@@ -465,7 +486,7 @@ namespace StoreAndSalesUI.Forms
                     vouhcerLog = $"تمت عملية إضافة نقدية بمبلغ {string.Format(amountTextBox.Text, "#,0")}  لل{personText}  {peopleComboBox.Text}  ، الرصيد بعد العملية  {newBalance.ToString("#,0")} ";
                     break;
             }
-            _userLogData.AddLog(LoginDataHelper.UserId,vouhcerLog);
+            _userLogData.AddLog(LoginDataHelper.UserId, vouhcerLog);
         }
 
         #endregion
@@ -483,6 +504,7 @@ namespace StoreAndSalesUI.Forms
             balanceLabel.Text = string.Empty;
             remainingTotalTextBox.Text = string.Empty;
             VoucherTypeComboBox.SelectedIndex = -1;
+            UpdateTotalDebts();
             ShowHideAccountDetailsLabel();
             ShowHideViewInvoiceLabel();
         }
@@ -498,7 +520,7 @@ namespace StoreAndSalesUI.Forms
 
         private void amountTextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
-            UsefulMethods.AcceptJustNumbers(e, amountTextBox); 
+            UsefulMethods.AcceptJustNumbers(e, amountTextBox);
         }
 
         private void amountTextBox_TextChanged(object sender, System.EventArgs e)
@@ -526,6 +548,7 @@ namespace StoreAndSalesUI.Forms
         private void VouchersForm_Load(object sender, System.EventArgs e)
         {
             LoadNextVoucherId();
+            UpdateTotalDebts();
         }
 
         private void newButton_Click(object sender, System.EventArgs e)
