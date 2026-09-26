@@ -74,6 +74,7 @@
             this.newButton = new System.Windows.Forms.Button();
             this.saveButton = new System.Windows.Forms.Button();
             this.deleteButton = new System.Windows.Forms.Button();
+            this.itemMovementReportButton = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.itemsPanel = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
@@ -498,7 +499,7 @@
             // 
             // searchTextBox
             // 
-            this.searchTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.searchTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.searchTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.searchTextBox.Location = new System.Drawing.Point(251, 7);
@@ -558,6 +559,23 @@
             this.deleteButton.UseVisualStyleBackColor = false;
             this.deleteButton.Click += new System.EventHandler(this.deleteButton_Click);
             // 
+            // itemMovementReportButton
+            // 
+            this.itemMovementReportButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.itemMovementReportButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(79)))), ((int)(((byte)(110)))), ((int)(((byte)(145)))));
+            this.itemMovementReportButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(84)))), ((int)(((byte)(116)))));
+            this.itemMovementReportButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(94)))), ((int)(((byte)(126)))));
+            this.itemMovementReportButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.itemMovementReportButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.itemMovementReportButton.ForeColor = System.Drawing.Color.White;
+            this.itemMovementReportButton.Location = new System.Drawing.Point(251, 13);
+            this.itemMovementReportButton.Name = "itemMovementReportButton";
+            this.itemMovementReportButton.Size = new System.Drawing.Size(138, 40);
+            this.itemMovementReportButton.TabIndex = 4;
+            this.itemMovementReportButton.Text = "حركة الصنف";
+            this.itemMovementReportButton.UseVisualStyleBackColor = false;
+            this.itemMovementReportButton.Click += new System.EventHandler(this.itemMovementReportButton_Click);
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.addUnitButton);
@@ -579,7 +597,7 @@
             // 
             // itemsPanel
             // 
-            this.itemsPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.itemsPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.itemsPanel.Controls.Add(this.panel5);
             this.itemsPanel.Controls.Add(this.panel3);
@@ -639,6 +657,7 @@
             this.panel4.Controls.Add(this.newButton);
             this.panel4.Controls.Add(this.saveButton);
             this.panel4.Controls.Add(this.deleteButton);
+            this.panel4.Controls.Add(this.itemMovementReportButton);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel4.Location = new System.Drawing.Point(0, 822);
             this.panel4.Name = "panel4";
@@ -697,6 +716,7 @@
         private System.Windows.Forms.Button newButton;
         private System.Windows.Forms.Button saveButton;
         private System.Windows.Forms.Button deleteButton;
+        private System.Windows.Forms.Button itemMovementReportButton;
         private System.Windows.Forms.Button addUnitButton;
 
         private System.Windows.Forms.DataGridViewTextBoxColumn unitIdColumn;

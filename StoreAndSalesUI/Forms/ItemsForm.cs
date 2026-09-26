@@ -161,7 +161,7 @@ namespace StoreAndSalesUI.Forms
 
             int defaultUnitId = UsefulMethods.GetDefaultUnitId();
             List<ItemUnitValue> allQuantities = Properties.Settings.Default.IsQuantityFilter
-                    ? _itemData.GetAllItemQuantitiesAfterDate(Properties.Settings.Default.FilterDate,GetSelectedStoreId())
+                    ? _itemData.GetAllItemQuantitiesAfterDate(Properties.Settings.Default.FilterDate, GetSelectedStoreId())
                     : _itemData.GetAllItemQuantities(GetSelectedStoreId())
                 ?? new List<ItemUnitValue>();
 
@@ -566,6 +566,20 @@ namespace StoreAndSalesUI.Forms
         {
             ArchiveItem();
             ResetForm();
+        }
+
+        private void itemMovementReportButton_Click(object sender, EventArgs e)
+        {
+            if (_item.Id == 0)
+            {
+                MessageBox.Show("يجب اختيار صنف أولاً", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (ItemMovementReportForm reportForm = new ItemMovementReportForm(_item.Id, _item.ItemName))
+            {
+                reportForm.ShowDialog(this);
+            }
         }
 
         private void searchTextBox_TextChanged(object sender, EventArgs e)
