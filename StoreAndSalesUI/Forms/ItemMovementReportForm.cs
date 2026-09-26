@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -106,10 +107,28 @@ ORDER BY MovementDate, MovementType";
             using (Report report = new Report())
             {
                 report.Load(new MemoryStream(System.Text.Encoding.UTF8.GetBytes(template)));
+
+
+
+                int saleCount = movements.AsEnumerable()
+                .Count(r => r["MovementType"].ToString() == "بيع");
+
+                int purchaseCount = movements.AsEnumerable()
+                    .Count(r => r["MovementType"].ToString() == "شراء");
+
+                decimal totalSaleValue = movements.AsEnumerable()
+                    .Where(r => r["MovementType"].ToString() == "بيع")
+                    .Sum(r => r.Field<decimal>("Total"));
+
+                decimal totalPurchaseValue = movements.AsEnumerable()
+                    .Where(r => r["MovementType"].ToString() == "شراء")
+                    .Sum(r => r.Field<decimal>("Total"));
+
                 report.SetParameterValue("ItemName", _itemName);
-                report.SetParameterValue("MovementCount", movements.Rows.Count);
-                report.SetParameterValue("TotalQuantity", GetTotalQuantity(movements));
-                report.SetParameterValue("TotalValue", GetTotalValue(movements));
+                report.SetParameterValue("SaleCount", saleCount);
+                report.SetParameterValue("PurchaseCount", purchaseCount);
+                report.SetParameterValue("TotalSaleValue", totalSaleValue);
+                report.SetParameterValue("TotalPurchaseValue", totalPurchaseValue);
                 report.RegisterData(movements, "MovementData");
                 report.GetDataSource("MovementData").Enabled = true;
 
@@ -145,26 +164,6 @@ ORDER BY MovementDate, MovementType";
             }
 
             return reportFilePath;
-        }
-
-        private static int GetTotalQuantity(DataTable movements)
-        {
-            int totalQuantity = 0;
-            foreach (DataRow row in movements.Rows)
-            {
-                totalQuantity += Convert.ToInt32(row["Quantity"]);
-            }
-            return totalQuantity;
-        }
-
-        private static decimal GetTotalValue(DataTable movements)
-        {
-            decimal totalValue = 0;
-            foreach (DataRow row in movements.Rows)
-            {
-                totalValue += Convert.ToDecimal(row["Total"]);
-            }
-            return totalValue;
         }
 
         private static string ReadReportTemplate()
