@@ -60,7 +60,7 @@
             // 
             this.titleLabel.AutoSize = true;
             this.titleLabel.Font = new System.Drawing.Font("Arial", 35F);
-            this.titleLabel.Location = new System.Drawing.Point(7, 10);
+            this.titleLabel.Location = new System.Drawing.Point(183, 10);
             this.titleLabel.Name = "titleLabel";
             this.titleLabel.Size = new System.Drawing.Size(409, 66);
             this.titleLabel.TabIndex = 7;
@@ -71,7 +71,7 @@
             this.customerVocuherRadioButton.AutoSize = true;
             this.customerVocuherRadioButton.Checked = true;
             this.customerVocuherRadioButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.customerVocuherRadioButton.Location = new System.Drawing.Point(97, 90);
+            this.customerVocuherRadioButton.Location = new System.Drawing.Point(284, 90);
             this.customerVocuherRadioButton.Name = "customerVocuherRadioButton";
             this.customerVocuherRadioButton.Size = new System.Drawing.Size(71, 23);
             this.customerVocuherRadioButton.TabIndex = 0;
@@ -84,7 +84,7 @@
             // 
             this.supplierVocuherRadioButton.AutoSize = true;
             this.supplierVocuherRadioButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.supplierVocuherRadioButton.Location = new System.Drawing.Point(231, 90);
+            this.supplierVocuherRadioButton.Location = new System.Drawing.Point(418, 90);
             this.supplierVocuherRadioButton.Name = "supplierVocuherRadioButton";
             this.supplierVocuherRadioButton.Size = new System.Drawing.Size(73, 23);
             this.supplierVocuherRadioButton.TabIndex = 1;
@@ -95,7 +95,9 @@
             // 
             this.voucherDataGroupBox.Controls.Add(this.viewInvoiceLinkLabel);
             this.voucherDataGroupBox.Controls.Add(this.VoucherTypeComboBox);
+            this.voucherDataGroupBox.Controls.Add(this.totalDebtsValueLabel);
             this.voucherDataGroupBox.Controls.Add(this.VoucherTypeLabel);
+            this.voucherDataGroupBox.Controls.Add(this.totalDebtsLabel);
             this.voucherDataGroupBox.Controls.Add(this.notesLabel);
             this.voucherDataGroupBox.Controls.Add(this.notesTextBox);
             this.voucherDataGroupBox.Controls.Add(this.AccountDetailsLinkLabel);
@@ -113,14 +115,14 @@
             this.voucherDataGroupBox.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
             this.voucherDataGroupBox.Location = new System.Drawing.Point(4, 119);
             this.voucherDataGroupBox.Name = "voucherDataGroupBox";
-            this.voucherDataGroupBox.Size = new System.Drawing.Size(412, 586);
+            this.voucherDataGroupBox.Size = new System.Drawing.Size(759, 429);
             this.voucherDataGroupBox.TabIndex = 10;
             this.voucherDataGroupBox.TabStop = false;
             // 
             // viewInvoiceLinkLabel
             // 
             this.viewInvoiceLinkLabel.AutoSize = true;
-            this.viewInvoiceLinkLabel.Location = new System.Drawing.Point(40, 295);
+            this.viewInvoiceLinkLabel.Location = new System.Drawing.Point(414, 288);
             this.viewInvoiceLinkLabel.Name = "viewInvoiceLinkLabel";
             this.viewInvoiceLinkLabel.Size = new System.Drawing.Size(122, 22);
             this.viewInvoiceLinkLabel.TabIndex = 39;
@@ -138,7 +140,7 @@
             "سند دفع",
             "تصفية حساب",
             "إضافة نقدية"});
-            this.VoucherTypeComboBox.Location = new System.Drawing.Point(35, 190);
+            this.VoucherTypeComboBox.Location = new System.Drawing.Point(415, 186);
             this.VoucherTypeComboBox.Name = "VoucherTypeComboBox";
             this.VoucherTypeComboBox.Size = new System.Drawing.Size(320, 29);
             this.VoucherTypeComboBox.TabIndex = 1;
@@ -148,7 +150,7 @@
             // 
             this.VoucherTypeLabel.AutoSize = true;
             this.VoucherTypeLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.VoucherTypeLabel.Location = new System.Drawing.Point(285, 166);
+            this.VoucherTypeLabel.Location = new System.Drawing.Point(665, 162);
             this.VoucherTypeLabel.Name = "VoucherTypeLabel";
             this.VoucherTypeLabel.Size = new System.Drawing.Size(77, 19);
             this.VoucherTypeLabel.TabIndex = 38;
@@ -158,7 +160,7 @@
             // 
             this.notesLabel.AutoSize = true;
             this.notesLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.notesLabel.Location = new System.Drawing.Point(312, 469);
+            this.notesLabel.Location = new System.Drawing.Point(292, 243);
             this.notesLabel.Name = "notesLabel";
             this.notesLabel.Size = new System.Drawing.Size(47, 19);
             this.notesLabel.TabIndex = 36;
@@ -167,7 +169,7 @@
             // notesTextBox
             // 
             this.notesTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.notesTextBox.Location = new System.Drawing.Point(36, 493);
+            this.notesTextBox.Location = new System.Drawing.Point(16, 267);
             this.notesTextBox.MaxLength = 2000;
             this.notesTextBox.Multiline = true;
             this.notesTextBox.Name = "notesTextBox";
@@ -177,7 +179,7 @@
             // AccountDetailsLinkLabel
             // 
             this.AccountDetailsLinkLabel.AutoSize = true;
-            this.AccountDetailsLinkLabel.Location = new System.Drawing.Point(40, 235);
+            this.AccountDetailsLinkLabel.Location = new System.Drawing.Point(415, 230);
             this.AccountDetailsLinkLabel.Name = "AccountDetailsLinkLabel";
             this.AccountDetailsLinkLabel.Size = new System.Drawing.Size(86, 22);
             this.AccountDetailsLinkLabel.TabIndex = 34;
@@ -190,9 +192,9 @@
             // 
             this.balanceLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.balanceLabel.Font = new System.Drawing.Font("Consolas", 34.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.balanceLabel.Location = new System.Drawing.Point(28, 18);
+            this.balanceLabel.Location = new System.Drawing.Point(6, 18);
             this.balanceLabel.Name = "balanceLabel";
-            this.balanceLabel.Size = new System.Drawing.Size(374, 90);
+            this.balanceLabel.Size = new System.Drawing.Size(743, 90);
             this.balanceLabel.TabIndex = 33;
             this.balanceLabel.Text = "0";
             this.balanceLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -201,7 +203,7 @@
             // 
             this.remainingTotalLabel.AutoSize = true;
             this.remainingTotalLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.remainingTotalLabel.Location = new System.Drawing.Point(271, 413);
+            this.remainingTotalLabel.Location = new System.Drawing.Point(251, 187);
             this.remainingTotalLabel.Name = "remainingTotalLabel";
             this.remainingTotalLabel.Size = new System.Drawing.Size(93, 19);
             this.remainingTotalLabel.TabIndex = 31;
@@ -212,7 +214,7 @@
             this.remainingTotalTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.remainingTotalTextBox.Enabled = false;
             this.remainingTotalTextBox.Font = new System.Drawing.Font("Consolas", 11F, System.Drawing.FontStyle.Bold);
-            this.remainingTotalTextBox.Location = new System.Drawing.Point(37, 435);
+            this.remainingTotalTextBox.Location = new System.Drawing.Point(17, 209);
             this.remainingTotalTextBox.MaxLength = 13;
             this.remainingTotalTextBox.Name = "remainingTotalTextBox";
             this.remainingTotalTextBox.Size = new System.Drawing.Size(318, 29);
@@ -223,7 +225,7 @@
             // 
             this.voucherIdLabel.AutoSize = true;
             this.voucherIdLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.voucherIdLabel.Location = new System.Drawing.Point(291, 112);
+            this.voucherIdLabel.Location = new System.Drawing.Point(671, 108);
             this.voucherIdLabel.Name = "voucherIdLabel";
             this.voucherIdLabel.Size = new System.Drawing.Size(70, 19);
             this.voucherIdLabel.TabIndex = 7;
@@ -233,7 +235,7 @@
             // 
             this.voucherIdTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.voucherIdTextBox.Enabled = false;
-            this.voucherIdTextBox.Location = new System.Drawing.Point(202, 134);
+            this.voucherIdTextBox.Location = new System.Drawing.Point(582, 130);
             this.voucherIdTextBox.Name = "voucherIdTextBox";
             this.voucherIdTextBox.Size = new System.Drawing.Size(148, 29);
             this.voucherIdTextBox.TabIndex = 0;
@@ -243,7 +245,7 @@
             // 
             this.amountLabel.AutoSize = true;
             this.amountLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.amountLabel.Location = new System.Drawing.Point(312, 356);
+            this.amountLabel.Location = new System.Drawing.Point(292, 130);
             this.amountLabel.Name = "amountLabel";
             this.amountLabel.Size = new System.Drawing.Size(47, 19);
             this.amountLabel.TabIndex = 29;
@@ -253,7 +255,7 @@
             // 
             this.amountTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.amountTextBox.Font = new System.Drawing.Font("Consolas", 11F, System.Drawing.FontStyle.Bold);
-            this.amountTextBox.Location = new System.Drawing.Point(37, 379);
+            this.amountTextBox.Location = new System.Drawing.Point(17, 153);
             this.amountTextBox.MaxLength = 13;
             this.amountTextBox.Name = "amountTextBox";
             this.amountTextBox.Size = new System.Drawing.Size(318, 29);
@@ -267,7 +269,7 @@
             this.invoicesComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.invoicesComboBox.Enabled = false;
             this.invoicesComboBox.FormattingEnabled = true;
-            this.invoicesComboBox.Location = new System.Drawing.Point(35, 322);
+            this.invoicesComboBox.Location = new System.Drawing.Point(415, 318);
             this.invoicesComboBox.Name = "invoicesComboBox";
             this.invoicesComboBox.Size = new System.Drawing.Size(320, 29);
             this.invoicesComboBox.TabIndex = 3;
@@ -277,7 +279,7 @@
             // 
             this.invoicesLabel.AutoSize = true;
             this.invoicesLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.invoicesLabel.Location = new System.Drawing.Point(286, 299);
+            this.invoicesLabel.Location = new System.Drawing.Point(666, 295);
             this.invoicesLabel.Name = "invoicesLabel";
             this.invoicesLabel.Size = new System.Drawing.Size(76, 19);
             this.invoicesLabel.TabIndex = 26;
@@ -287,7 +289,7 @@
             // 
             this.peopleComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.peopleComboBox.FormattingEnabled = true;
-            this.peopleComboBox.Location = new System.Drawing.Point(35, 260);
+            this.peopleComboBox.Location = new System.Drawing.Point(415, 256);
             this.peopleComboBox.Name = "peopleComboBox";
             this.peopleComboBox.Size = new System.Drawing.Size(320, 29);
             this.peopleComboBox.TabIndex = 2;
@@ -297,7 +299,7 @@
             // 
             this.peopleLabel.AutoSize = true;
             this.peopleLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.peopleLabel.Location = new System.Drawing.Point(285, 237);
+            this.peopleLabel.Location = new System.Drawing.Point(665, 233);
             this.peopleLabel.Name = "peopleLabel";
             this.peopleLabel.Size = new System.Drawing.Size(77, 19);
             this.peopleLabel.TabIndex = 24;
@@ -305,9 +307,10 @@
             // 
             // totalDebtsLabel
             // 
+            this.totalDebtsLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.totalDebtsLabel.AutoSize = true;
             this.totalDebtsLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.totalDebtsLabel.Location = new System.Drawing.Point(7, 715);
+            this.totalDebtsLabel.Location = new System.Drawing.Point(624, 396);
             this.totalDebtsLabel.Name = "totalDebtsLabel";
             this.totalDebtsLabel.Size = new System.Drawing.Size(129, 19);
             this.totalDebtsLabel.TabIndex = 40;
@@ -315,9 +318,10 @@
             // 
             // totalDebtsValueLabel
             // 
+            this.totalDebtsValueLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.totalDebtsValueLabel.AutoSize = true;
             this.totalDebtsValueLabel.Font = new System.Drawing.Font("Consolas", 13F, System.Drawing.FontStyle.Bold);
-            this.totalDebtsValueLabel.Location = new System.Drawing.Point(272, 708);
+            this.totalDebtsValueLabel.Location = new System.Drawing.Point(415, 389);
             this.totalDebtsValueLabel.Name = "totalDebtsValueLabel";
             this.totalDebtsValueLabel.Size = new System.Drawing.Size(24, 26);
             this.totalDebtsValueLabel.TabIndex = 41;
@@ -328,7 +332,7 @@
             this.saveButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.saveButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.saveButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.saveButton.Location = new System.Drawing.Point(212, 752);
+            this.saveButton.Location = new System.Drawing.Point(389, 569);
             this.saveButton.Name = "saveButton";
             this.saveButton.Size = new System.Drawing.Size(103, 33);
             this.saveButton.TabIndex = 1;
@@ -341,7 +345,7 @@
             this.newButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.newButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.newButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.newButton.Location = new System.Drawing.Point(106, 752);
+            this.newButton.Location = new System.Drawing.Point(283, 569);
             this.newButton.Name = "newButton";
             this.newButton.Size = new System.Drawing.Size(103, 33);
             this.newButton.TabIndex = 3;
@@ -355,17 +359,16 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
+            this.AutoSize = true;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(420, 792);
+            this.ClientSize = new System.Drawing.Size(775, 610);
             this.Controls.Add(this.saveButton);
             this.Controls.Add(this.newButton);
-            this.Controls.Add(this.totalDebtsValueLabel);
-            this.Controls.Add(this.totalDebtsLabel);
             this.Controls.Add(this.voucherDataGroupBox);
             this.Controls.Add(this.supplierVocuherRadioButton);
             this.Controls.Add(this.customerVocuherRadioButton);
             this.Controls.Add(this.titleLabel);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "VouchersForm";
