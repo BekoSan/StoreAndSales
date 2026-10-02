@@ -189,6 +189,11 @@ namespace StoreAndSalesLibrary.DataAccess
             return _sql.LoadData<ItemUnitValue, dynamic>("spGetAllItemLatestPurchasePricesByStore", p, _sql.GetConnectionName());
         }
 
+        public List<ItemUnitValue> GetAllItemSalePrices()
+        {
+            return _sql.LoadData<ItemUnitValue, dynamic>("spGetAllItemSalePrices", null, _sql.GetConnectionName());
+        }
+
         public Item GetItem(int itemId)
         {
             var p = new DynamicParameters();

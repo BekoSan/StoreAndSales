@@ -155,6 +155,7 @@
     <Build Include="dbo\StoredProcedures\spGetAllStores.sql" />
     <Build Include="dbo\StoredProcedures\spGetDefaultStoreId.sql" />
     <Build Include="dbo\StoredProcedures\spGetItemQuantityByStore.sql" />
+    <Build Include="dbo\StoredProcedures\spGetAllItemSalePrices.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="StoreAndSalesDB.refactorlog" />

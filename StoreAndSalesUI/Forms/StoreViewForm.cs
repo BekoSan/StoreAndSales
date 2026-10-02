@@ -16,12 +16,6 @@ namespace StoreAndSalesUI.Forms
         public StoreViewForm()
         {
             InitializeComponent();
-            ConfigureGrid(storeViewDataGridView);
-            ConfigureGrid(pricesDataGridView);
-            ConfigureGrid(calculationsDataGridView);
-            InitializeStoreSelector();
-            UpdateSortItemsButtonText();
-            FillGrids();
         }
 
         #region Private Members
@@ -47,7 +41,7 @@ namespace StoreAndSalesUI.Forms
             _storesComboBox.ValueMember = "Id";
             _storesComboBox.DisplayMember = "StoreName";
             _storesComboBox.SelectedValue = _storeData.GetDefaultStoreId();
-            _storesComboBox.SelectionChangeCommitted += (s, e) => FillGrids();
+            _storesComboBox.SelectionChangeCommitted += (s, e) => FillGrid();
             headerPanel.Controls.Add(_storesComboBox);
         }
 
@@ -63,16 +57,6 @@ namespace StoreAndSalesUI.Forms
         private static string BuildKey(int itemId, int unitId)
         {
             return itemId + ":" + unitId;
-        }
-
-        private static void AddValue(Dictionary<string, int> values, ItemUnitValue value)
-        {
-            values[BuildKey(value.ItemId, value.UnitId)] = value.ItemQuantity;
-        }
-
-        private static void AddValue(Dictionary<string, decimal> values, ItemUnitValue value)
-        {
-            values[BuildKey(value.ItemId, value.UnitId)] = value.ItemPrice;
         }
 
         private void ConfigureGrid(DataGridView grid)
@@ -108,19 +92,10 @@ namespace StoreAndSalesUI.Forms
                     .GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic)
                     ?.SetValue(grid, true, null);
             }
-            catch (Exception)
-            {
-                // Double buffering is an optional UI optimization; ignore unsupported runtimes.
-            }
+            catch (Exception) { }
         }
 
-        private void ClearGrid(DataGridView grid)
-        {
-            grid.Rows.Clear();
-            grid.Columns.Clear();
-        }
-
-        private void FillGrids()
+        private void FillGrid()
         {
             SuspendLayout();
             try
@@ -131,44 +106,160 @@ namespace StoreAndSalesUI.Forms
                 List<ItemUnitValue> quantityRows = Properties.Settings.Default.IsQuantityFilter
                     ? _itemData.GetAllItemQuantitiesAfterDate(Properties.Settings.Default.FilterDate, GetSelectedStoreId())
                     : _itemData.GetAllItemQuantities(GetSelectedStoreId());
-                List<ItemUnitValue> priceRows = _itemData.GetAllItemLatestPurchasePrices(GetSelectedStoreId());
+
+                List<ItemUnitValue> purchasePriceRows = _itemData.GetAllItemLatestPurchasePrices(GetSelectedStoreId());
+                List<ItemUnitValue> salePriceRows = _itemData.GetAllItemSalePrices();
 
                 var quantitiesByKey = new Dictionary<string, int>();
-                foreach (ItemUnitValue value in quantityRows)
-                {
-                    AddValue(quantitiesByKey, value);
-                }
+                foreach (var v in quantityRows)
+                    quantitiesByKey[BuildKey(v.ItemId, v.UnitId)] = v.ItemQuantity;
 
-                var pricesByKey = new Dictionary<string, decimal>();
-                foreach (ItemUnitValue value in priceRows)
-                {
-                    AddValue(pricesByKey, value);
-                }
+                var purchasePricesByKey = new Dictionary<string, decimal>();
+                foreach (var v in purchasePriceRows)
+                    purchasePricesByKey[BuildKey(v.ItemId, v.UnitId)] = v.ItemPrice;
 
-                ClearGrid(storeViewDataGridView);
-                ClearGrid(pricesDataGridView);
-                ClearGrid(calculationsDataGridView);
+                var salePricesByKey = new Dictionary<string, decimal>();
+                foreach (var v in salePriceRows)
+                    salePricesByKey[BuildKey(v.ItemId, v.UnitId)] = v.ItemPrice;
 
-                AddItemColumnsToQuantityGrid();
-                AddUnitColumnsToQuantityGrid();
-                AddQuantityRows(quantitiesByKey);
+                storeViewDataGridView.Rows.Clear();
+                storeViewDataGridView.Columns.Clear();
 
-                AddItemColumnsToPricesGrid();
-                AddUnitColumnsToPriceGrid();
-                AddPriceRows(pricesByKey);
-
-                AddItemColumnsToCalculationsGrid();
-                AddUnitColumnsToCalculationsGrid();
-                AddCalculationsRows(quantitiesByKey, pricesByKey);
+                BuildColumns();
+                FillRows(quantitiesByKey, purchasePricesByKey, salePricesByKey);
                 UpdateTotalInventoryLabel();
                 ApplySearchFilter();
             }
             finally
             {
                 storeViewDataGridView.ResumeLayout();
-                pricesDataGridView.ResumeLayout();
-                calculationsDataGridView.ResumeLayout();
                 ResumeLayout();
+            }
+        }
+
+        // أنواع الأعمدة لكل وحدة
+        private enum ColType { Quantity, PurchasePrice, SalePrice, InventoryValue }
+
+        private string ColName(int unitIndex, ColType type)
+        {
+            return "U" + unitIndex + "_" + type;
+        }
+
+        private void BuildColumns()
+        {
+            // عمود مخفي للـ ItemId
+            var idCol = new DataGridViewTextBoxColumn { Name = "itemIdColumn", Visible = false };
+            storeViewDataGridView.Columns.Add(idCol);
+
+            // م
+            var serialCol = new DataGridViewTextBoxColumn
+            {
+                Name = "itemSerialColumn",
+                HeaderText = "م",
+                ReadOnly = true,
+                SortMode = DataGridViewColumnSortMode.NotSortable,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                Width = 45
+            };
+            serialCol.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            storeViewDataGridView.Columns.Add(serialCol);
+
+            // اسم الصنف
+            var nameCol = new DataGridViewTextBoxColumn
+            {
+                Name = "itemNameColumn",
+                HeaderText = "اسم الصنف",
+                ReadOnly = true,
+                SortMode = DataGridViewColumnSortMode.NotSortable,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                //Width = 200
+            };
+            nameCol.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            storeViewDataGridView.Columns.Add(nameCol);
+
+            // لكل وحدة: 4 أعمدة
+            for (int i = 0; i < _units.Count; i++)
+            {
+                string unitName = _units[i].UnitName;
+
+                AddUnitCol(ColName(i, ColType.Quantity), unitName + "\nكمية", false);
+                AddUnitCol(ColName(i, ColType.PurchasePrice), unitName + "\nس.شراء", true);
+                AddUnitCol(ColName(i, ColType.SalePrice), unitName + "\nس.بيع", true);
+                AddUnitCol(ColName(i, ColType.InventoryValue), unitName + "\nقيمة الجرد", true, Color.FromArgb(230, 245, 255));
+            }
+
+            // إجمالي قيمة الجرد
+            var totalCol = new DataGridViewTextBoxColumn
+            {
+                Name = "totalColumn",
+                HeaderText = "إجمالي\nقيمة الجرد",
+                ReadOnly = true,
+                SortMode = DataGridViewColumnSortMode.NotSortable,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                //Width = 110
+            };
+            totalCol.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            totalCol.DefaultCellStyle.Format = "N0";
+            totalCol.DefaultCellStyle.Font = new Font("Consolas", 9, FontStyle.Bold);
+            totalCol.DefaultCellStyle.BackColor = Color.FromArgb(215, 235, 255);
+            totalCol.DefaultCellStyle.ForeColor = Color.FromArgb(31, 58, 95);
+            storeViewDataGridView.Columns.Add(totalCol);
+
+            storeViewDataGridView.ColumnHeadersHeight = 46;
+        }
+
+        private void AddUnitCol(string name, string header, bool isPrice, Color? backColor = null)
+        {
+            var col = new DataGridViewTextBoxColumn
+            {
+                Name = name,
+                HeaderText = header,
+                ReadOnly = true,
+                SortMode = DataGridViewColumnSortMode.NotSortable,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                //Width = isPrice ? 90 : 70
+            };
+            col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            col.DefaultCellStyle.Font = new Font("Consolas", 9);
+            if (isPrice) col.DefaultCellStyle.Format = "N0";
+            if (backColor.HasValue) col.DefaultCellStyle.BackColor = backColor.Value;
+            storeViewDataGridView.Columns.Add(col);
+        }
+
+        private void FillRows(
+            Dictionary<string, int> quantities,
+            Dictionary<string, decimal> purchasePrices,
+            Dictionary<string, decimal> salePrices)
+        {
+            _totalInventoryValue = 0;
+
+            for (int itemIndex = 0; itemIndex < _items.Count; itemIndex++)
+            {
+                Item item = _items[itemIndex];
+                int rowIndex = storeViewDataGridView.Rows.Add(item.Id, itemIndex + 1, item.ItemName);
+                DataGridViewRow row = storeViewDataGridView.Rows[rowIndex];
+
+                decimal rowTotal = 0;
+
+                for (int i = 0; i < _units.Count; i++)
+                {
+                    string key = BuildKey(item.Id, _units[i].Id);
+
+                    int qty; quantities.TryGetValue(key, out qty);
+                    decimal pp; purchasePrices.TryGetValue(key, out pp);
+                    decimal sp; salePrices.TryGetValue(key, out sp);
+                    decimal val = qty * pp;
+
+                    row.Cells[ColName(i, ColType.Quantity)].Value = qty;
+                    row.Cells[ColName(i, ColType.PurchasePrice)].Value = pp;
+                    row.Cells[ColName(i, ColType.SalePrice)].Value = sp;
+                    row.Cells[ColName(i, ColType.InventoryValue)].Value = val;
+
+                    rowTotal += val;
+                }
+
+                row.Cells["totalColumn"].Value = rowTotal;
+                _totalInventoryValue += rowTotal;
             }
         }
 
@@ -189,177 +280,6 @@ namespace StoreAndSalesUI.Forms
                 : "ترتيب: ي → أ / Z → A";
         }
 
-        private void ResetStoreQuantity()
-        {
-            if (MessageBox.Show("هل أنت متأكد من تصفير جميع الكميات في المخزن؟!", "تأكيد تصفير المخزن", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.No)
-                return;
-
-            Properties.Settings.Default.IsQuantityFilter = true;
-            Properties.Settings.Default.FilterDate = DateTime.Now;
-            Properties.Settings.Default.Save();
-            FillGrids();
-            MessageBox.Show("تم تصفير كميات المخزن بنجاح", "تم", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void AddItemColumnsToQuantityGrid()
-        {
-            AddItemColumns(storeViewDataGridView);
-        }
-
-        private void AddItemColumnsToPricesGrid()
-        {
-            AddItemColumns(pricesDataGridView);
-        }
-
-        private void AddItemColumnsToCalculationsGrid()
-        {
-            AddItemColumns(calculationsDataGridView);
-        }
-
-        private static void AddItemColumns(DataGridView grid)
-        {
-            DataGridViewColumn itemIdColumn = new DataGridViewColumn
-            {
-                Visible = false,
-                HeaderText = "Id",
-                CellTemplate = new DataGridViewTextBoxCell()
-            };
-            grid.Columns.Add(itemIdColumn);
-
-            var itemSerialColumn = new DataGridViewTextBoxColumn
-            {
-                Name = "itemSerialColumn",
-                HeaderText = "م",
-                ReadOnly = true,
-                SortMode = DataGridViewColumnSortMode.NotSortable,
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
-                Width = 45
-            };
-            itemSerialColumn.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            grid.Columns.Add(itemSerialColumn);
-            grid.Columns.Add("itemNameColumn", "إسم الصنف");
-        }
-
-        private DataGridViewColumn CreateUnitColumn(Unit unit, int counter, bool isPriceColumn)
-        {
-            var unitColumn = new DataGridViewColumn
-            {
-                Name = "U" + counter,
-                HeaderText = unit.UnitName,
-                Tag = unit.Id,
-                CellTemplate = new DataGridViewTextBoxCell(),
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
-                Width = 100
-            };
-            unitColumn.DefaultCellStyle.Font = new Font("Consolas", 9);
-            unitColumn.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            if (isPriceColumn)
-            {
-                unitColumn.DefaultCellStyle.Format = "N0";
-            }
-            return unitColumn;
-        }
-
-        private void AddUnitColumnsToQuantityGrid()
-        {
-            for (int index = 0; index < _units.Count; index++)
-            {
-                storeViewDataGridView.Columns.Add(CreateUnitColumn(_units[index], index + 1, false));
-            }
-        }
-
-        private void AddUnitColumnsToPriceGrid()
-        {
-            for (int index = 0; index < _units.Count; index++)
-            {
-                pricesDataGridView.Columns.Add(CreateUnitColumn(_units[index], index + 1, true));
-            }
-        }
-
-        private void AddUnitColumnsToCalculationsGrid()
-        {
-            for (int index = 0; index < _units.Count; index++)
-            {
-                calculationsDataGridView.Columns.Add(CreateUnitColumn(_units[index], index + 1, true));
-            }
-
-            var calculationColumn = new DataGridViewColumn
-            {
-                Name = "calculationColumn",
-                HeaderText = "الإجمالي",
-                CellTemplate = new DataGridViewTextBoxCell(),
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
-                Width = 100
-            };
-            calculationColumn.DefaultCellStyle.Font = new Font("Consolas", 9);
-            calculationColumn.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            calculationColumn.DefaultCellStyle.Format = "N0";
-            calculationsDataGridView.Columns.Add(calculationColumn);
-        }
-
-        private void AddQuantityRows(Dictionary<string, int> quantitiesByKey)
-        {
-            for (int itemIndex = 0; itemIndex < _items.Count; itemIndex++)
-            {
-                Item item = _items[itemIndex];
-                int rowIndex = storeViewDataGridView.Rows.Add(item.Id, itemIndex + 1, item.ItemName);
-                DataGridViewRow row = storeViewDataGridView.Rows[rowIndex];
-
-                for (int unitIndex = 0; unitIndex < _units.Count; unitIndex++)
-                {
-                    int quantity;
-                    quantitiesByKey.TryGetValue(BuildKey(item.Id, _units[unitIndex].Id), out quantity);
-                    row.Cells[unitIndex + 3].Value = quantity;
-                }
-            }
-        }
-
-        private void AddPriceRows(Dictionary<string, decimal> pricesByKey)
-        {
-            for (int itemIndex = 0; itemIndex < _items.Count; itemIndex++)
-            {
-                Item item = _items[itemIndex];
-                int rowIndex = pricesDataGridView.Rows.Add(item.Id, itemIndex + 1, item.ItemName);
-                DataGridViewRow row = pricesDataGridView.Rows[rowIndex];
-
-                for (int unitIndex = 0; unitIndex < _units.Count; unitIndex++)
-                {
-                    decimal price;
-                    pricesByKey.TryGetValue(BuildKey(item.Id, _units[unitIndex].Id), out price);
-                    row.Cells[unitIndex + 3].Value = price;
-                }
-            }
-        }
-
-        private void AddCalculationsRows(Dictionary<string, int> quantitiesByKey, Dictionary<string, decimal> pricesByKey)
-        {
-            _totalInventoryValue = 0;
-
-            for (int itemIndex = 0; itemIndex < _items.Count; itemIndex++)
-            {
-                Item item = _items[itemIndex];
-                int rowIndex = calculationsDataGridView.Rows.Add(item.Id, itemIndex + 1, item.ItemName);
-                DataGridViewRow row = calculationsDataGridView.Rows[rowIndex];
-                decimal total = 0;
-
-                for (int unitIndex = 0; unitIndex < _units.Count; unitIndex++)
-                {
-                    string key = BuildKey(item.Id, _units[unitIndex].Id);
-                    int quantity;
-                    decimal price;
-                    quantitiesByKey.TryGetValue(key, out quantity);
-                    pricesByKey.TryGetValue(key, out price);
-
-                    decimal value = price * quantity;
-                    row.Cells[unitIndex + 3].Value = value;
-                    total += value;
-                }
-
-                row.Cells[_units.Count + 3].Value = total;
-                _totalInventoryValue += total;
-            }
-        }
-
         private void UpdateTotalInventoryLabel()
         {
             inventoryTotalLabel.Text = "إجمالي جرد المخزن: " + _totalInventoryValue.ToString("N0");
@@ -368,29 +288,16 @@ namespace StoreAndSalesUI.Forms
         private void ApplySearchFilter()
         {
             string searchText = searchTextBox.Text == null ? string.Empty : searchTextBox.Text.Trim();
-            ApplySearchFilter(storeViewDataGridView, searchText);
-            ApplySearchFilter(pricesDataGridView, searchText);
-            ApplySearchFilter(calculationsDataGridView, searchText);
-        }
 
-        private static void ApplySearchFilter(DataGridView grid, string searchText)
-        {
-            if (grid == null || !grid.Columns.Contains("itemNameColumn"))
-            {
-                return;
-            }
+            if (!storeViewDataGridView.Columns.Contains("itemNameColumn")) return;
 
-            grid.SuspendLayout();
+            storeViewDataGridView.SuspendLayout();
             try
             {
-                grid.ClearSelection();
-                foreach (DataGridViewRow row in grid.Rows)
+                storeViewDataGridView.ClearSelection();
+                foreach (DataGridViewRow row in storeViewDataGridView.Rows)
                 {
-                    if (row.IsNewRow)
-                    {
-                        continue;
-                    }
-
+                    if (row.IsNewRow) continue;
                     string itemName = Convert.ToString(row.Cells["itemNameColumn"].Value) ?? string.Empty;
                     row.Visible = string.IsNullOrWhiteSpace(searchText)
                         || itemName.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0;
@@ -398,25 +305,36 @@ namespace StoreAndSalesUI.Forms
             }
             finally
             {
-                grid.ResumeLayout();
+                storeViewDataGridView.ResumeLayout();
             }
         }
 
-        private void resetQuantityButton_Click(object sender, EventArgs e)
+        private void ResetStoreQuantity()
         {
-            ResetStoreQuantity();
+            if (MessageBox.Show("هل أنت متأكد من تصفير جميع الكميات في المخزن؟!", "تأكيد تصفير المخزن", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.No)
+                return;
+
+            int storeId = GetSelectedStoreId();
+            //_storeData.ResetStoreQuantities(storeId);
+            FillGrid();
         }
 
-        private void searchTextBox_TextChanged(object sender, EventArgs e)
-        {
-            ApplySearchFilter();
-        }
+        private void resetQuantityButton_Click(object sender, EventArgs e) => ResetStoreQuantity();
+        private void searchTextBox_TextChanged(object sender, EventArgs e) => ApplySearchFilter();
 
         private void sortItemsButton_Click(object sender, EventArgs e)
         {
             _isItemNameSortAscending = !_isItemNameSortAscending;
             UpdateSortItemsButtonText();
-            FillGrids();
+            FillGrid();
+        }
+
+        private void StoreViewForm_Load(object sender, EventArgs e)
+        {
+            ConfigureGrid(storeViewDataGridView);
+            InitializeStoreSelector();
+            UpdateSortItemsButtonText();
+            FillGrid();
         }
     }
 }
