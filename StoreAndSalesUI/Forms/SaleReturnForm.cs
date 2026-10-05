@@ -25,19 +25,21 @@ namespace StoreAndSalesUI.Forms
         private readonly int _userId;
         private readonly int _storeId;
         private readonly SaleData _saleDal;
+        private readonly bool _saleStatus;
         private readonly UserLogData _userLogData;
         private readonly VoucherData _voucherData;
         private readonly CustomerData _customerData;
         private Voucher _voucher;
 
         // الفورم تستقبل بيانات الفاتورة الأصلية اللي رجعت من شاشة البحث عندك
-        public SaleReturnForm(int saleId, int customerId, string customerName, int userId,int storeId)
+        public SaleReturnForm(int saleId, int customerId, string customerName, int userId,int storeId,bool saleStauts = true)
         {
             InitializeComponent();
 
             _saleId = saleId;
             _customerId = customerId;
             _userId = userId;
+            _saleStatus = saleStauts;
             _saleDal = new SaleData(UsefulMethods.ConnectionStringName());
             _userLogData = new UserLogData();
             _voucherData = new VoucherData();
@@ -209,6 +211,10 @@ namespace StoreAndSalesUI.Forms
                 bool created = _saleDal.CreateSale(returnSale);
                 if (created)
                 {
+                    if (_saleStatus == false)
+                    {
+                        SaveReturnVoucher(grandTotal);
+                    }
                     //_saleDal.CreateSaleDetails(returnSale.SaleDetails);
                     //LogHelper.Log(_userId, "SaleReturn",
                     //    $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal:N0}");
@@ -231,6 +237,31 @@ namespace StoreAndSalesUI.Forms
             this.Close();
         }
 
+        private void SaveReturnVoucher(decimal grandTotal) 
+        {
+            try
+            {
+                decimal currentBalance = _customerData.GetAllCustomers().Find(c => c.Id == _customerId).Balance;
+                decimal newBalance = currentBalance - grandTotal;
+
+                _voucher = new Voucher
+                {
+                    VoucherType = "R",
+                    Amount = grandTotal,
+                    SaleId = _saleId,
+                    CustomerId = _customerId,
+                    Notes = $"تخفيض دين مرتجع فاتورة {_saleId}",
+                };
+
+                _voucherData.CreateSaleVoucher(_voucher);
+                _customerData.UpdateBalance(_customerId, newBalance);
+                _userLogData.AddLog(LoginDataHelper.UserId, $"تخفيض دين مرتجع فاتورة  {_saleId} بقيمة {grandTotal} ");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
    
     }
 }
