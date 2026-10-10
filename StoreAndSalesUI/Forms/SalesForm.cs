@@ -386,6 +386,10 @@ namespace StoreAndSalesUI.Forms
                     _userLogData.AddLog(LoginDataHelper.UserId, $"عملية بيع أصناف للعميل {customersComboBox.Text}");
                     MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
+                else
+                {
+                    MessageBox.Show("لم يتم حفظ الفاتورة، يرجى المحاولة مرة أخرى", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
             catch (Exception ex)
             {
@@ -762,9 +766,9 @@ namespace StoreAndSalesUI.Forms
 
         private void returnButton_Click(object sender, EventArgs e)
         {
-            
+
             new SaleReturnForm(_sale.Id, customersComboBox.SelectedValue.ToString().ParseToInt(),
-            customersComboBox.Text, LoginDataHelper.UserId,storesComboBox.SelectedValue.ToString().ParseToInt(), _sale.Status).ShowDialog();
+            customersComboBox.Text, LoginDataHelper.UserId, storesComboBox.SelectedValue.ToString().ParseToInt(), _sale.Status).ShowDialog();
 
         }
 

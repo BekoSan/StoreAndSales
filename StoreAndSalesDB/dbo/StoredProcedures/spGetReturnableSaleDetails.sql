@@ -20,6 +20,7 @@ BEGIN
         WHERE r.OriginalSaleId = sd.SaleId
           AND r.IsReturn = 1
           AND rsd.ItemId = sd.ItemId
+          AND rsd.UnitId = sd.UnitId
     ) ret
     WHERE sd.SaleId = @SaleId;
 END

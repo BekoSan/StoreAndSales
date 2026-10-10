@@ -29,27 +29,37 @@ namespace StoreAndSalesLibrary.DataAccess
         {
             _transaction = _connection.BeginTransaction();
 
-            using (SqlCommand cmd = new SqlCommand("spCreateSale", _connection, _transaction))
+            try
             {
-                cmd.CommandType = CommandType.StoredProcedure;
+                using (SqlCommand cmd = new SqlCommand("spCreateSale", _connection, _transaction))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.Add("@Id", SqlDbType.Int).Direction = ParameterDirection.Output;
-                cmd.Parameters.Add("@CustomerId", SqlDbType.Int).Value = sale.CustomerId;
-                cmd.Parameters.Add("@StoreId", SqlDbType.Int).Value = sale.StoreId;
-                cmd.Parameters.Add("@Total", SqlDbType.Money).Value = sale.Total;
-                cmd.Parameters.Add("@Disscount", SqlDbType.Money).Value = sale.Disscount;
-                cmd.Parameters.Add("@Notes", SqlDbType.NVarChar).Value = sale.Notes;
-                cmd.Parameters.Add("@PaymentType", SqlDbType.Bit).Value = sale.PaymentType;
-                cmd.Parameters.Add("@IsDisscount", SqlDbType.Bit).Value = sale.IsDisscount;
-                cmd.Parameters.Add("@Status", SqlDbType.Bit).Value = sale.Status;
-                cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = sale.UserId;
-                cmd.Parameters.Add("@OriginalSaleId", SqlDbType.Int).Value = sale.OriginalSaleId;
-                cmd.Parameters.Add("@IsReturn", SqlDbType.Bit).Value = sale.IsReturn;
+                    cmd.Parameters.Add("@Id", SqlDbType.Int).Direction = ParameterDirection.Output;
+                    cmd.Parameters.Add("@CustomerId", SqlDbType.Int).Value = sale.CustomerId;
+                    cmd.Parameters.Add("@StoreId", SqlDbType.Int).Value = sale.StoreId;
+                    cmd.Parameters.Add("@Total", SqlDbType.Money).Value = sale.Total;
+                    cmd.Parameters.Add("@Disscount", SqlDbType.Money).Value = sale.Disscount;
+                    cmd.Parameters.Add("@Notes", SqlDbType.NVarChar).Value = sale.Notes;
+                    cmd.Parameters.Add("@PaymentType", SqlDbType.Bit).Value = sale.PaymentType;
+                    cmd.Parameters.Add("@IsDisscount", SqlDbType.Bit).Value = sale.IsDisscount;
+                    cmd.Parameters.Add("@Status", SqlDbType.Bit).Value = sale.Status;
+                    cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = sale.UserId;
+                    cmd.Parameters.Add("@OriginalSaleId", SqlDbType.Int).Value = sale.OriginalSaleId;
+                    cmd.Parameters.Add("@IsReturn", SqlDbType.Bit).Value = sale.IsReturn;
 
-                cmd.ExecuteNonQuery();
+                    cmd.ExecuteNonQuery();
 
-                _saleId = int.Parse(cmd.Parameters["@Id"].Value.ToString());
-                sale.Id = _saleId;
+                    _saleId = int.Parse(cmd.Parameters["@Id"].Value.ToString());
+                    sale.Id = _saleId;
+                }
+            }
+            catch
+            {
+                // لازم نرجع الـ Transaction هنا، وإلا تبقى معلّقة على _connection اللي ما بتتقفل
+                // وتقفل جداول Sale على بقية المستخدمين لحد ما يُعاد تشغيل البرنامج
+                _transaction.Rollback();
+                throw;
             }
 
             return CreateSaleDetails(sale.SaleDetails);
