@@ -76,6 +76,8 @@ namespace StoreAndSalesUI.Forms
             this.unitPriceColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.unitIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lineTotalColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.batchNumberColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.expiryDateColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDelete = new System.Windows.Forms.DataGridViewButtonColumn();
             this.purchaseDataGroupBox.SuspendLayout();
             this.purchaseDetailsGroupBox.SuspendLayout();
@@ -165,7 +167,9 @@ namespace StoreAndSalesUI.Forms
             // suppliersComboBox
             // 
             this.suppliersComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.suppliersComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.suppliersComboBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.suppliersComboBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.suppliersComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
             this.suppliersComboBox.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.suppliersComboBox.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.suppliersComboBox.FormattingEnabled = true;
@@ -359,6 +363,8 @@ namespace StoreAndSalesUI.Forms
             this.unitPriceColumn,
             this.unitIdColumn,
             this.lineTotalColumn,
+            this.batchNumberColumn,
+            this.expiryDateColumn,
             this.colDelete});
             dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle11.BackColor = System.Drawing.Color.White;
@@ -474,7 +480,7 @@ namespace StoreAndSalesUI.Forms
             // 
             // panel1
             // 
-            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.Location = new System.Drawing.Point(4, 12);
             this.panel1.Name = "panel1";
@@ -585,6 +591,22 @@ namespace StoreAndSalesUI.Forms
             this.lineTotalColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.lineTotalColumn.Width = 110;
             // 
+            // batchNumberColumn
+            // 
+            this.batchNumberColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.batchNumberColumn.HeaderText = "رقم الدفعة";
+            this.batchNumberColumn.MinimumWidth = 100;
+            this.batchNumberColumn.Name = "batchNumberColumn";
+            this.batchNumberColumn.Width = 120;
+            // 
+            // expiryDateColumn
+            // 
+            this.expiryDateColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.expiryDateColumn.HeaderText = "تاريخ الانتهاء";
+            this.expiryDateColumn.MinimumWidth = 100;
+            this.expiryDateColumn.Name = "expiryDateColumn";
+            this.expiryDateColumn.Width = 120;
+            // 
             // colDelete
             // 
             this.colDelete.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
@@ -669,6 +691,8 @@ namespace StoreAndSalesUI.Forms
         private DataGridViewTextBoxColumn unitPriceColumn;
         private DataGridViewTextBoxColumn unitIdColumn;
         private DataGridViewTextBoxColumn lineTotalColumn;
+        private DataGridViewTextBoxColumn batchNumberColumn;
+        private DataGridViewTextBoxColumn expiryDateColumn;
         private DataGridViewButtonColumn colDelete;
     }
 }
