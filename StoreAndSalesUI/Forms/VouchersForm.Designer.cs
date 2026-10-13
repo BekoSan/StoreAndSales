@@ -287,7 +287,9 @@
             // 
             // peopleComboBox
             // 
-            this.peopleComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.peopleComboBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.peopleComboBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.peopleComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
             this.peopleComboBox.FormattingEnabled = true;
             this.peopleComboBox.Location = new System.Drawing.Point(415, 256);
             this.peopleComboBox.Name = "peopleComboBox";
