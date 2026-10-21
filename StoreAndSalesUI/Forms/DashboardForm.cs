@@ -105,6 +105,11 @@ namespace StoreAndSalesUI.Forms
             new StoresForm().ShowDialog();
         }
 
+        private void storeTransferButton_Click(object sender, EventArgs e)
+        {
+            new StoreTransferForm().ShowDialog();
+        }
+
 
         private void DashboardForm_FormClosing(object sender, FormClosingEventArgs e)
         {

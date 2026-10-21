@@ -43,6 +43,7 @@
             this.userLogsButton = new System.Windows.Forms.Button();
             this.titleLabel = new System.Windows.Forms.Label();
             this.storesButton = new System.Windows.Forms.Button();
+            this.storeTransferButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // salesButton
@@ -261,6 +262,18 @@
             this.storesButton.TabIndex = 14;
             this.storesButton.Text = "المخازن";
             this.storesButton.Click += new System.EventHandler(this.storesButton_Click);
+            // storeTransferButton
+            this.storeTransferButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(82)))), ((int)(((byte)(46)))));
+            this.storeTransferButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(251)))), ((int)(((byte)(234)))));
+            this.storeTransferButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.storeTransferButton.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
+            this.storeTransferButton.Location = new System.Drawing.Point(341, 314);
+            this.storeTransferButton.Name = "storeTransferButton";
+            this.storeTransferButton.Size = new System.Drawing.Size(118, 33);
+            this.storeTransferButton.TabIndex = 15;
+            this.storeTransferButton.Text = "ترحيل الأصناف";
+            this.storeTransferButton.UseVisualStyleBackColor = true;
+            this.storeTransferButton.Click += new System.EventHandler(this.storeTransferButton_Click);
             // 
             // DashboardForm
             // 
@@ -283,6 +296,7 @@
             this.Controls.Add(this.purchasesButton);
             this.Controls.Add(this.salesButton);
             this.Controls.Add(this.storesButton);
+            this.Controls.Add(this.storeTransferButton);
             this.Font = new System.Drawing.Font("Arial", 11F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
@@ -315,6 +329,7 @@
         private System.Windows.Forms.Button userLogsButton;
         private System.Windows.Forms.Label titleLabel;
         private System.Windows.Forms.Button storesButton;
+        private System.Windows.Forms.Button storeTransferButton;
     }
 }
 

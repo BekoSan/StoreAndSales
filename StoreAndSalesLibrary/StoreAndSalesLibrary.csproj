@@ -50,6 +50,7 @@
     <Compile Include="DataAccess\ItemData.cs" />
     <Compile Include="DataAccess\ItemUnitData.cs" />
     <Compile Include="DataAccess\StoreData.cs" />
+    <Compile Include="DataAccess\StoreTransferData.cs" />
     <Compile Include="DataAccess\UserLogData.cs" />
     <Compile Include="DataAccess\PurchaseData.cs" />
     <Compile Include="DataAccess\PurchaseDetailData.cs" />
@@ -70,6 +71,7 @@
     <Compile Include="Models\Sale.cs" />
     <Compile Include="Models\SaleDetail.cs" />
     <Compile Include="Models\Store.cs" />
+    <Compile Include="Models\StoreTransfer.cs" />
     <Compile Include="Models\Supplier.cs" />
     <Compile Include="Models\Unit.cs" />
     <Compile Include="Models\UserLogModel.cs" />
