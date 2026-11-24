@@ -7,6 +7,7 @@
 	[HasExpiryDate] BIT NOT NULL CONSTRAINT [DF_Item_HasExpiryDate] DEFAULT 0,
 	[ExpiryDate] DATE NULL,
     [ExpiryAlertDays] INT NOT NULL CONSTRAINT [DF_Item_ExpiryAlertDays] DEFAULT 30,
+    [IsUsdPrice] BIT NOT NULL CONSTRAINT [DF_Item_IsUsdPrice] DEFAULT 0,
 		CONSTRAINT [CK_Item_ExpiryConfiguration] CHECK
 		(
 			([HasExpiryDate] = 0 AND [ExpiryDate] IS NULL)

@@ -20,6 +20,9 @@ namespace StoreAndSalesLibrary.Models
 
         public int ExpiryAlertDays { get; set; } = 30;
 
+        // true = أسعار وحدات الصنف بالدولار، false = بالجنيه السوداني
+        public bool IsUsdPrice { get; set; }
+
         public List<ItemUnit> ItemUnits = new List<ItemUnit>();
 
     }

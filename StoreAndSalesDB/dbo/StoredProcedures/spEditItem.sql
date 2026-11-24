@@ -4,7 +4,8 @@
 @ReorderLevel int = 0,
 @HasExpiryDate bit = 0,
 @ExpiryDate date = NULL,
-@ExpiryAlertDays int = 30
+@ExpiryAlertDays int = 30,
+@IsUsdPrice bit = 0
 AS
 BEGIN
 
@@ -26,7 +27,8 @@ IF @HasExpiryDate = 1 AND @ExpiryDate IS NULL
 	ReorderLevel = @ReorderLevel,
 	HasExpiryDate = @HasExpiryDate,
 	ExpiryDate = CASE WHEN @HasExpiryDate = 1 THEN @ExpiryDate ELSE NULL END,
-	ExpiryAlertDays = @ExpiryAlertDays
+	ExpiryAlertDays = @ExpiryAlertDays,
+	IsUsdPrice = @IsUsdPrice
 
 Where Id = @ItemId
 

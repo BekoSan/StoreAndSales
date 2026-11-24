@@ -144,6 +144,9 @@
     <Build Include="dbo\StoredProcedures\spGetAllItemQuantities.sql" />
     <Build Include="dbo\StoredProcedures\spGetAllItemQuantitiesAfterDate.sql" />
     <Build Include="dbo\StoredProcedures\spGetAllItemLatestPurchasePrices.sql" />
+    <Build Include="dbo\StoredProcedures\spGetCurrentExchangeRate.sql" />
+    <Build Include="dbo\Tables\ExchangeRate.sql" />
+    <Build Include="dbo\StoredProcedures\spCreateExchangeRate.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="StoreAndSalesDB.refactorlog" />

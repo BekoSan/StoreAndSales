@@ -42,6 +42,7 @@ namespace StoreAndSalesLibrary.DataAccess
                     ? (object)item.ExpiryDate.Value.Date
                     : DBNull.Value;
                 cmd.Parameters.Add("@ExpiryAlertDays", SqlDbType.Int).Value = item.ExpiryAlertDays;
+                cmd.Parameters.Add("@IsUsdPrice", SqlDbType.Bit).Value = item.IsUsdPrice;
 
                 cmd.ExecuteNonQuery();
 
@@ -69,6 +70,7 @@ namespace StoreAndSalesLibrary.DataAccess
                     ? (object)item.ExpiryDate.Value.Date
                     : DBNull.Value;
                 cmd.Parameters.Add("@ExpiryAlertDays", SqlDbType.Int).Value = item.ExpiryAlertDays;
+                cmd.Parameters.Add("@IsUsdPrice", SqlDbType.Bit).Value = item.IsUsdPrice;
 
                 cmd.ExecuteNonQuery();
 

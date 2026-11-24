@@ -52,6 +52,7 @@ namespace StoreAndSalesUI.Forms
                 ? expiryDateTimePicker.Value.Date
                 : (DateTime?)null;
             _item.ExpiryAlertDays = Convert.ToInt32(expiryAlertDaysNumericUpDown.Value);
+            _item.IsUsdPrice = isUsdPriceCheckBox.Checked;
             _item.ItemUnits.Clear();
 
             if (itemUnitsDataGridView.Rows.Count != 0)
@@ -95,6 +96,7 @@ namespace StoreAndSalesUI.Forms
             _item.HasExpiryDate = selectedItem.HasExpiryDate;
             _item.ExpiryDate = selectedItem.ExpiryDate;
             _item.ExpiryAlertDays = selectedItem.ExpiryAlertDays;
+            _item.IsUsdPrice = selectedItem.IsUsdPrice;
             _itemUnits = _itemUnitData.GetItemUnits<ItemUnitView>(_item.Id);
         }
 
@@ -110,6 +112,7 @@ namespace StoreAndSalesUI.Forms
                 expiryAlertDaysNumericUpDown.Maximum,
                 Math.Max(expiryAlertDaysNumericUpDown.Minimum,
                     _item.ExpiryAlertDays <= 0 ? 30 : _item.ExpiryAlertDays));
+            isUsdPriceCheckBox.Checked = _item.IsUsdPrice;
             UpdateExpiryControls();
         }
 
@@ -296,6 +299,7 @@ namespace StoreAndSalesUI.Forms
             hasExpiryDateCheckBox.Checked = false;
             expiryDateTimePicker.Value = DateTime.Today.AddMonths(1);
             expiryAlertDaysNumericUpDown.Value = 30;
+            isUsdPriceCheckBox.Checked = false;
             UpdateExpiryControls();
             itemUnitsDataGridView.Rows.Clear();
 
@@ -531,6 +535,19 @@ namespace StoreAndSalesUI.Forms
         private void hasExpiryDateCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             UpdateExpiryControls();
+        }
+
+        private void isUsdPriceCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            unitPriceColumn.HeaderText = isUsdPriceCheckBox.Checked ? "السعر ($)" : "السعـــر";
+        }
+
+        private void exchangeRateButton_Click(object sender, EventArgs e)
+        {
+            using (ExchangeRateForm exchangeRateForm = new ExchangeRateForm())
+            {
+                exchangeRateForm.ShowDialog();
+            }
         }
     }
 }

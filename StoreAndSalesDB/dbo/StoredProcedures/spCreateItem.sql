@@ -4,7 +4,8 @@
 @ReorderLevel int = 0,
 @HasExpiryDate bit = 0,
 @ExpiryDate date = NULL,
-@ExpiryAlertDays int = 30
+@ExpiryAlertDays int = 30,
+@IsUsdPrice bit = 0
 
 AS
 BEGIN
@@ -21,9 +22,9 @@ BEGIN
 		RETURN
 	END
 
-	Insert Into Item(ItemName, ReorderLevel, HasExpiryDate, ExpiryDate, ExpiryAlertDays)
+	Insert Into Item(ItemName, ReorderLevel, HasExpiryDate, ExpiryDate, ExpiryAlertDays, IsUsdPrice)
 	Values(@ItemName, @ReorderLevel, @HasExpiryDate,
-		CASE WHEN @HasExpiryDate = 1 THEN @ExpiryDate ELSE NULL END, @ExpiryAlertDays)
+		CASE WHEN @HasExpiryDate = 1 THEN @ExpiryDate ELSE NULL END, @ExpiryAlertDays, @IsUsdPrice)
 
 Select @Id = SCOPE_IDENTITY()
 

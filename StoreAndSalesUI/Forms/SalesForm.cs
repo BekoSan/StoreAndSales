@@ -30,6 +30,7 @@ namespace StoreAndSalesUI.Forms
         private UnitData _unitData = new UnitData();
         private ItemUnitData _itemUnitData = new ItemUnitData();
         private ItemData _itemData = new ItemData();
+        private ExchangeRateData _exchangeRateData = new ExchangeRateData();
         private decimal _totalCost = 0;
         private decimal _disscount = 0;
         private bool isEdit = false;
@@ -107,6 +108,28 @@ namespace StoreAndSalesUI.Forms
                 _chooseItemForm.Visible = true;
                 _chooseItemForm.BringToFront();
             }
+        }
+
+        // يحسب سعر البيع النهائي بالجنيه السوداني: أصناف الدولار تُضرب في سعر الصرف الحالي، وأصناف الجنيه تبقى كما هي
+        private bool TryGetSalePrice(int itemId, decimal unitPrice, out decimal salePrice)
+        {
+            salePrice = unitPrice;
+
+            if (!_itemData.GetItem(itemId).IsUsdPrice)
+            {
+                return true;
+            }
+
+            ExchangeRate currentRate = _exchangeRateData.GetCurrentExchangeRate();
+
+            if (currentRate == null || currentRate.Rate <= 0)
+            {
+                MessageBox.Show("لم يتم تحديد سعر الدولار بعد، قم بتحديده من شاشة الأصناف", "سعر الدولار", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            salePrice = Math.Round(unitPrice * currentRate.Rate, 2);
+            return true;
         }
 
         private void ChangeUnit()
@@ -463,12 +486,18 @@ namespace StoreAndSalesUI.Forms
                 _unitNameCache[defaultUnitId] = defaultUnitNameFromCache;
             }
 
+            decimal salePrice;
+            if (!TryGetSalePrice(item.Id, defaultItemUnit.UnitPrice, out salePrice))
+            {
+                return;
+            }
+
             int rowIndex = saleDetailsDataGridView.Rows.Add(
                 item.Id,
                 item.ItemName,
                 defaultUnitNameFromCache,
                 1,
-                defaultItemUnit.UnitPrice,
+                salePrice,
                 defaultUnitId);
 
             if (!isQuantityAvailable(item.Id, defaultUnitId, 1))
@@ -497,9 +526,15 @@ namespace StoreAndSalesUI.Forms
                 MessageBox.Show($"لا تتوفر كمية كافية من الوحدة {unit.UnitName} قم بتغيير الوحدة!!!", "الكمية", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            decimal salePrice;
+            if (!TryGetSalePrice(itemId, itemUnits.First().UnitPrice, out salePrice))
+            {
+                return;
+            }
+
             currentRow.Cells[2].Value = unit.UnitName;
             currentRow.Cells[5].Value = unit.Id;
-            currentRow.Cells[4].Value = itemUnits.First().UnitPrice;
+            currentRow.Cells[4].Value = salePrice;
         }
 
         public void PreviewSale(Sale sale)

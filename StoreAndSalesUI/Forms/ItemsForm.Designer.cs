@@ -65,6 +65,8 @@
             this.expiryDateTimePicker = new System.Windows.Forms.DateTimePicker();
             this.expiryAlertDaysLabel = new System.Windows.Forms.Label();
             this.expiryAlertDaysNumericUpDown = new System.Windows.Forms.NumericUpDown();
+            this.isUsdPriceCheckBox = new System.Windows.Forms.CheckBox();
+            this.exchangeRateButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.itemUnitsDataGridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemsDataGridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.expiryAlertDaysNumericUpDown)).BeginInit();
@@ -311,6 +313,7 @@
             // 
             this.itemDataGroupBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.itemDataGroupBox.Controls.Add(this.isUsdPriceCheckBox);
             this.itemDataGroupBox.Controls.Add(this.addUnitButton);
             this.itemDataGroupBox.Controls.Add(this.expiryAlertDaysNumericUpDown);
             this.itemDataGroupBox.Controls.Add(this.expiryAlertDaysLabel);
@@ -474,6 +477,31 @@
             this.deleteButton.UseVisualStyleBackColor = true;
             this.deleteButton.Click += new System.EventHandler(this.deleteButton_Click);
             // 
+            // isUsdPriceCheckBox
+            // 
+            this.isUsdPriceCheckBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.isUsdPriceCheckBox.AutoSize = true;
+            this.isUsdPriceCheckBox.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.isUsdPriceCheckBox.Location = new System.Drawing.Point(110, 215);
+            this.isUsdPriceCheckBox.Name = "isUsdPriceCheckBox";
+            this.isUsdPriceCheckBox.Size = new System.Drawing.Size(177, 23);
+            this.isUsdPriceCheckBox.TabIndex = 15;
+            this.isUsdPriceCheckBox.Text = "أسعار الصنف بالدولار";
+            this.isUsdPriceCheckBox.UseVisualStyleBackColor = true;
+            this.isUsdPriceCheckBox.CheckedChanged += new System.EventHandler(this.isUsdPriceCheckBox_CheckedChanged);
+            // 
+            // exchangeRateButton
+            // 
+            this.exchangeRateButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.exchangeRateButton.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.exchangeRateButton.Location = new System.Drawing.Point(8, 22);
+            this.exchangeRateButton.Name = "exchangeRateButton";
+            this.exchangeRateButton.Size = new System.Drawing.Size(95, 45);
+            this.exchangeRateButton.TabIndex = 4;
+            this.exchangeRateButton.Text = "سعر الدولار";
+            this.exchangeRateButton.UseVisualStyleBackColor = true;
+            this.exchangeRateButton.Click += new System.EventHandler(this.exchangeRateButton_Click);
+            // 
             // ItemsForm
             // 
             this.AcceptButton = this.saveButton;
@@ -487,6 +515,7 @@
             this.Controls.Add(this.newButton);
             this.Controls.Add(this.itemsListGroupBox);
             this.Controls.Add(this.itemDataGroupBox);
+            this.Controls.Add(this.exchangeRateButton);
             this.Controls.Add(this.titleLabel);
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -620,5 +649,7 @@
         private System.Windows.Forms.DateTimePicker expiryDateTimePicker;
         private System.Windows.Forms.Label expiryAlertDaysLabel;
         private System.Windows.Forms.NumericUpDown expiryAlertDaysNumericUpDown;
+        private System.Windows.Forms.CheckBox isUsdPriceCheckBox;
+        private System.Windows.Forms.Button exchangeRateButton;
     }
 }
