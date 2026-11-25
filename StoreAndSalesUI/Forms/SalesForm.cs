@@ -5,6 +5,8 @@ using StoreAndSalesUI.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace StoreAndSalesUI.Forms
@@ -288,6 +290,7 @@ namespace StoreAndSalesUI.Forms
                 {
                     SaveSaleVoucher(_sale.Id);
                     _userLogData.AddLog(LoginDataHelper.UserId, $"عملية بيع أصناف للعميل {customersComboBox.Text}");
+                    ExportSaleInvoiceToCustomerFolder();
                     MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
@@ -295,6 +298,35 @@ namespace StoreAndSalesUI.Forms
             {
                 MessageBox.Show(ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 UsefulMethods.LogException(ex);
+            }
+        }
+
+        private void ExportSaleInvoiceToCustomerFolder()
+        {
+            try
+            {
+                Customer customer = GetSelectedCustomer();
+                if (customer == null) return;
+
+                string rootPath = InvoiceExportHelper.GetRootPath();
+                if (rootPath == null) return;
+
+                int saleId = _sale.Id;
+                int customerId = customer.Id;
+                string customerName = customer.CustomerName;
+
+                Task.Run(() => InvoiceExportHelper.ExportSaleInvoice(rootPath, saleId, customerId, customerName))
+                    .ContinueWith(task =>
+                    {
+                        UsefulMethods.LogException(task.Exception);
+                        MessageBox.Show("تم حفظ الفاتورة، لكن تعذر تصدير ملف PDF:\n" + task.Exception.GetBaseException().Message,
+                            "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.FromCurrentSynchronizationContext());
+            }
+            catch (Exception ex)
+            {
+                UsefulMethods.LogException(ex);
+                MessageBox.Show("تم حفظ الفاتورة، لكن تعذر تصدير ملف PDF:\n" + ex.Message, "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

@@ -56,5 +56,19 @@ namespace StoreAndSalesUI.Properties {
                 this["FilterDate"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public string InvoicesRootPath
+        {
+            get
+            {
+                return ((string)(this["InvoicesRootPath"]));
+            }
+            set
+            {
+                this["InvoicesRootPath"] = value;
+            }
+        }
     }
 }
