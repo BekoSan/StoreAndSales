@@ -540,6 +540,7 @@ namespace StoreAndSalesUI.Forms
         private void isUsdPriceCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             unitPriceColumn.HeaderText = isUsdPriceCheckBox.Checked ? "السعر ($)" : "السعـــر";
+            unitPriceColumn.DefaultCellStyle.Format = isUsdPriceCheckBox.Checked ? "#,0.00##" : "N0";
         }
 
         private void exchangeRateButton_Click(object sender, EventArgs e)
