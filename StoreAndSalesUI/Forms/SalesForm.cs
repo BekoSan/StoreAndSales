@@ -307,6 +307,7 @@ namespace StoreAndSalesUI.Forms
             {
                 Customer customer = GetSelectedCustomer();
                 if (customer == null) return;
+                if (customer.Id == 1) return;
 
                 string rootPath = InvoiceExportHelper.GetRootPath();
                 if (rootPath == null) return;
