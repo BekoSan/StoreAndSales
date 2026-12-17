@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DataAccess\CashData.cs" />
     <Compile Include="DataAccess\CustomerData.cs" />
     <Compile Include="DataAccess\ItemData.cs" />
     <Compile Include="DataAccess\ItemUnitData.cs" />
@@ -61,6 +62,7 @@
     <Compile Include="DataAccess\UserData.cs" />
     <Compile Include="DataAccess\VoucherData.cs" />
     <Compile Include="Internal\SqlDataAccess.cs" />
+    <Compile Include="Models\CashMove.cs" />
     <Compile Include="Models\Customer.cs" />
     <Compile Include="Models\Item.cs" />
     <Compile Include="Models\ItemUnit.cs" />

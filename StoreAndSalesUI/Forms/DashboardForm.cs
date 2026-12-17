@@ -115,5 +115,10 @@ namespace StoreAndSalesUI.Forms
         {
             Application.Exit();
         }
+
+        private void treasuryButton_Click(object sender, EventArgs e)
+        {
+            new TreasuryForm().ShowDialog();
+        }
     }
 }

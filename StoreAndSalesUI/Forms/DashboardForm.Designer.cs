@@ -44,6 +44,7 @@
             this.titleLabel = new System.Windows.Forms.Label();
             this.storesButton = new System.Windows.Forms.Button();
             this.storeTransferButton = new System.Windows.Forms.Button();
+            this.treasuryButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // salesButton
@@ -262,7 +263,9 @@
             this.storesButton.TabIndex = 14;
             this.storesButton.Text = "المخازن";
             this.storesButton.Click += new System.EventHandler(this.storesButton_Click);
+            // 
             // storeTransferButton
+            // 
             this.storeTransferButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(82)))), ((int)(((byte)(46)))));
             this.storeTransferButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(251)))), ((int)(((byte)(234)))));
             this.storeTransferButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -275,6 +278,22 @@
             this.storeTransferButton.UseVisualStyleBackColor = true;
             this.storeTransferButton.Click += new System.EventHandler(this.storeTransferButton_Click);
             // 
+            // treasuryButton
+            // 
+            this.treasuryButton.BackColor = System.Drawing.Color.White;
+            this.treasuryButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(82)))), ((int)(((byte)(46)))));
+            this.treasuryButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(251)))), ((int)(((byte)(234)))));
+            this.treasuryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.treasuryButton.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
+            this.treasuryButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.treasuryButton.Location = new System.Drawing.Point(191, 353);
+            this.treasuryButton.Name = "treasuryButton";
+            this.treasuryButton.Size = new System.Drawing.Size(144, 33);
+            this.treasuryButton.TabIndex = 16;
+            this.treasuryButton.Text = "اليومية";
+            this.treasuryButton.UseVisualStyleBackColor = false;
+            this.treasuryButton.Click += new System.EventHandler(this.treasuryButton_Click);
+            // 
             // DashboardForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 21F);
@@ -282,6 +301,7 @@
             this.BackColor = System.Drawing.Color.White;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.ClientSize = new System.Drawing.Size(800, 473);
+            this.Controls.Add(this.treasuryButton);
             this.Controls.Add(this.titleLabel);
             this.Controls.Add(this.userLogsButton);
             this.Controls.Add(this.backupFormButton);
@@ -330,6 +350,7 @@
         private System.Windows.Forms.Label titleLabel;
         private System.Windows.Forms.Button storesButton;
         private System.Windows.Forms.Button storeTransferButton;
+        private System.Windows.Forms.Button treasuryButton;
     }
 }
 

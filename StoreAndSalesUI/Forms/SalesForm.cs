@@ -383,6 +383,7 @@ namespace StoreAndSalesUI.Forms
                 if (_saleData.CreateSale(_sale))
                 {
                     SaveSaleVoucher(_sale.Id);
+                    PaymentForm.Record("بيع", _sale.Id, _sale.Total - _sale.Disscount, 1);
                     _userLogData.AddLog(LoginDataHelper.UserId, $"عملية بيع أصناف للعميل {customersComboBox.Text}");
                     MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }

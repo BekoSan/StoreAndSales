@@ -245,6 +245,7 @@ namespace StoreAndSalesUI.Forms
                         //LogHelper.Log(_userId, "SaleReturn",
                         //    $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal:N0}");
                         _userLogData.AddLog(LoginDataHelper.UserId, $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal}");
+                        PaymentForm.Record("مرتجع", _saleId, grandTotal, -1);
 
                         MessageBox.Show("تم حفظ المرتجع بنجاح", "تم حفظ المرتجع", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         this.DialogResult = DialogResult.OK;

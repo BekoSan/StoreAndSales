@@ -274,6 +274,7 @@ namespace StoreAndSalesUI.Forms
                 if (_purchaseData.CreatePurchase(_purchase))
                 {
                     SavePurchaseVoucher(_purchase.Id);
+                    PaymentForm.Record("مشتريات", _purchase.Id, _purchase.Total - _purchase.Disscount, -1);
                     _userLogData.AddLog(LoginDataHelper.UserId, $"تم تسجيل عملية شراء أصناف من المورد {suppliersComboBox.Text} بقيمة {string.Format(totalTextBox.Text, "#,0")} ");
                     MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }

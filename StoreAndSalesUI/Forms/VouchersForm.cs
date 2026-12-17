@@ -332,6 +332,8 @@ namespace StoreAndSalesUI.Forms
                         UpdateInvoiceStauts();
                     }
                     _voucherData.CreateSaleVoucher(_voucher);
+                    if (_voucher.VoucherType == "R" || _voucher.VoucherType == "P") PaymentForm.Record(_voucher.VoucherType == "R" ? "سند استلام" : "سند دفع", null, _voucher.Amount, _voucher.VoucherType == "R" ? 1 : -1);
+                    if (_voucher.VoucherType == "C") PaymentForm.Record($"إستلام جزء من حساب {peopleComboBox.Text}", null, _voucher.Amount, 1);
                     _customers.Find(c => c.Id == customerId).Balance = newBalance;
                     if (CallingForm != null && CallingForm.GetType().ToString().Contains("Customer")) CallingForm.UpdatePersonBalance(customerId, newBalance);
                 }
@@ -354,6 +356,8 @@ namespace StoreAndSalesUI.Forms
                         UpdateInvoiceStauts();
                     }
                     _voucherData.CreatePurchaseVoucher(_voucher);
+                    if (_voucher.VoucherType == "R" || _voucher.VoucherType == "P") PaymentForm.Record(_voucher.VoucherType == "R" ? "سند استلام" : "سند دفع", null, _voucher.Amount, _voucher.VoucherType == "R" ? 1 : -1);
+                    if (_voucher.VoucherType == "C") PaymentForm.Record($"سداد جزء من حساب {peopleComboBox.Text}", null, _voucher.Amount, -1);
                     _suppliers.Find(c => c.Id == supplierId).Balance = newBalance;
                     if (CallingForm != null && CallingForm.GetType().ToString().Contains("Supplier")) CallingForm.UpdatePersonBalance(supplierId, newBalance);
 
