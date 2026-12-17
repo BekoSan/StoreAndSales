@@ -3,5 +3,6 @@
 @DateTo date
 AS
 BEGIN
-Select Sum(Total) from Sale Where SaleDate between @DateFrom and @DateTo
+Select Sum(Total) from Sale WHERE SaleDate >= @DateFrom
+AND SaleDate < DATEADD(DAY, 1, @DateTo)
 END

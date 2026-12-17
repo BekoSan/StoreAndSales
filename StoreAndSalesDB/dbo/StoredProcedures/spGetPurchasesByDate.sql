@@ -5,5 +5,6 @@
 
 AS
 BEGIN
-Select * From Purchase Where PurchaseDate between @DateFrom and @DateTo
+Select * From Purchase WHERE PurchaseDate >= @DateFrom
+AND PurchaseDate < DATEADD(DAY, 1, @DateTo)
 END

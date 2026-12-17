@@ -9,6 +9,7 @@ from Sale s inner join Customer c on
 s.CustomerId = c.Id
 inner join Users u
 on s.UserId = u.Id
-Where s.SaleDate between @DateFrom and @DateTo
+Where  s.SaleDate >= @DateFrom
+AND s.SaleDate < DATEADD(DAY, 1, @DateTo)
 
 END

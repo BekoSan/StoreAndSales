@@ -4,5 +4,6 @@
 
 AS
 BEGIN
-Select * from Sale Where SaleDate between @DateFrom and @DateTo
+Select * from Sale  WHERE SaleDate >= @DateFrom
+AND SaleDate < DATEADD(DAY, 1, @DateTo)
 END

@@ -9,6 +9,7 @@ from Purchase p inner join Supplier s on
 p.SupplierId = s.Id
 inner join Users u on
 p.UserId = u.Id
-Where p.PurchaseDate between @DateFrom  and @DateTo  
+Where  p.PurchaseDate >= @DateFrom
+AND p.PurchaseDate < DATEADD(DAY, 1, @DateTo)
 
 END
