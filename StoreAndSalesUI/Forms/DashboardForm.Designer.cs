@@ -221,7 +221,6 @@
             this.backupFormButton.TabIndex = 11;
             this.backupFormButton.Text = "نسخ إحتياطي";
             this.backupFormButton.UseVisualStyleBackColor = false;
-            this.backupFormButton.Visible = false;
             this.backupFormButton.Click += new System.EventHandler(this.backupFormButton_Click);
             // 
             // userLogsButton

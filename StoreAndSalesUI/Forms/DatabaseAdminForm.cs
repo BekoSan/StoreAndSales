@@ -14,18 +14,25 @@ namespace StoreAndSalesUI.Forms
             InitializeComponent();
         }
 
+        #region Private Members
+
+        private SqlConnectionStringBuilder _sqStringBuilder = 
+            new SqlConnectionStringBuilder(ConfigurationManager.ConnectionStrings[UsefulMethods.ConnectionStringName()].ConnectionString);
+
+        #endregion
+
         #region Private Methods
 
 
         public void BackupDatabase(string backupFilePath)
         {
           
-            string dbName = UsefulMethods.GetReportDBName();
-            string connectionString = ConfigurationManager.ConnectionStrings[UsefulMethods.ConnectionStringName()].ConnectionString;
+            string dbName = _sqStringBuilder.InitialCatalog;
+            //string connectionString = ConfigurationManager.ConnectionStrings[UsefulMethods.ConnectionStringName()].ConnectionString;
 
             string query = $@"BACKUP DATABASE [{dbName}] TO DISK = '{backupFilePath}' WITH FORMAT, MEDIANAME = 'Z_SQLServerBackups', NAME = 'Full Backup of {dbName}';";
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(_sqStringBuilder.ConnectionString))
             {
                 try
                 {
@@ -43,25 +50,23 @@ namespace StoreAndSalesUI.Forms
 
         public void RestoreDatabase(string backupFilePath, string targetFolder)
         {
-            string dbName = UsefulMethods.GetReportDBName(); // اسم قاعدة البيانات داخل السيرفر
-            string logicalNameMdf = "ProStoreAndSalesDB"; // الاسم المنطقي لملف البيانات
-            string logicalNameLog = "ProStoreAndSalesDB_log"; // الاسم المنطقي لملف السجل
-
+            string dbName = _sqStringBuilder.InitialCatalog; // اسم قاعدة البيانات داخل السيرفر
+            //string logicalNameMdf = $"{dbName}_Data"; // الاسم المنطقي لملف البيانات
+            //string logicalNameLog = $"{dbName}_Log"; // الاسم المنطقي لملف السجل
+            
             // إنشاء المسارات الكاملة للملفات الجديدة
             string newMdfPath = Path.Combine(targetFolder, dbName + ".mdf");
             string newLdfPath = Path.Combine(targetFolder, dbName + ".ldf");
 
             // الاتصال بقاعدة master للقيام بالعملية
-            string connectionString = $@"Data Source={UsefulMethods.GetServerName()};Initial Catalog=master;Integrated Security=True";
+            string connectionString = $@"Data Source={_sqStringBuilder.DataSource};Initial Catalog=master;Integrated Security=True";
 
-            string query = $@"
-        ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-        RESTORE DATABASE [{dbName}] 
-        FROM DISK = '{backupFilePath}' 
-        WITH REPLACE,
-        MOVE '{logicalNameMdf}' TO '{newMdfPath}', 
-        MOVE '{logicalNameLog}' TO '{newLdfPath}';
-        ALTER DATABASE [{dbName}] SET MULTI_USER;";
+                string query = $@"
+            ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+            RESTORE DATABASE [{dbName}] 
+            FROM DISK = '{backupFilePath}';
+            ALTER DATABASE [{dbName}] SET MULTI_USER;";
+            //string query = "RESTORE FILELISTONLY";
 
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
