@@ -44,6 +44,7 @@ namespace StoreAndSalesUI.Forms
         private IVouchersRequetser CallingForm;
         private bool _isInvoice = false;
         private UserLogData _userLogData = new UserLogData();
+        private PostingData _postingData = new PostingData();
 
         #endregion
 
@@ -324,17 +325,18 @@ namespace StoreAndSalesUI.Forms
                     else
                         newBalance = currentBalance + amount;
 
-                    _customerData.UpdateBalance(customerId, newBalance);
-                    if (_isInvoice)
-                    {
-                        _voucher.SaleId = invoiceId;
-                        _saleData.EditSaleDisscount(invoiceId, newInvoiceDisscount);
-                        UpdateInvoiceStauts();
-                    }
-                    _voucherData.CreateSaleVoucher(_voucher);
+                    //_customerData.UpdateBalance(customerId, newBalance);
+                    //if (_isInvoice)
+                    //{
+                    //    _voucher.SaleId = invoiceId;
+                    //    _saleData.EditSaleDisscount(invoiceId, newInvoiceDisscount);
+                    //    UpdateInvoiceStauts();
+                    //}
+                    //_voucherData.CreateSaleVoucher(_voucher);
                     if (_voucher.VoucherType == "R" || _voucher.VoucherType == "P") PaymentForm.Record(_voucher.VoucherType == "R" ? "سند استلام" : "سند دفع", null, _voucher.Amount, _voucher.VoucherType == "R" ? 1 : -1);
                     if (_voucher.VoucherType == "C") PaymentForm.Record($"إستلام جزء من حساب {peopleComboBox.Text}", null, _voucher.Amount, 1);
-                    _customers.Find(c => c.Id == customerId).Balance = newBalance;
+                    //_customers.Find(c => c.Id == customerId).Balance = newBalance;
+                    _postingData.PostVoucher(_voucher, invoiceId);
                     if (CallingForm != null && CallingForm.GetType().ToString().Contains("Customer")) CallingForm.UpdatePersonBalance(customerId, newBalance);
                 }
                 else
@@ -348,17 +350,18 @@ namespace StoreAndSalesUI.Forms
                     else if (_voucher.VoucherType.Equals("P") || _voucher.VoucherType.Equals("C"))
                         newBalance = currentBalance - amount;
 
-                    _supplierData.UpdateBalance(supplierId, newBalance);
-                    if (_isInvoice)
-                    {
-                        _voucher.PurchaseId = invoiceId;
-                        _purchaseData.EditPurchaseDisscount(invoiceId, newInvoiceDisscount);
-                        UpdateInvoiceStauts();
-                    }
-                    _voucherData.CreatePurchaseVoucher(_voucher);
+                    //_supplierData.UpdateBalance(supplierId, newBalance);
+                    //if (_isInvoice)
+                    //{
+                    //    _voucher.PurchaseId = invoiceId;
+                    //    _purchaseData.EditPurchaseDisscount(invoiceId, newInvoiceDisscount);
+                    //    UpdateInvoiceStauts();
+                    //}
+                    //_voucherData.CreatePurchaseVoucher(_voucher);
                     if (_voucher.VoucherType == "R" || _voucher.VoucherType == "P") PaymentForm.Record(_voucher.VoucherType == "R" ? "سند استلام" : "سند دفع", null, _voucher.Amount, _voucher.VoucherType == "R" ? 1 : -1);
                     if (_voucher.VoucherType == "C") PaymentForm.Record($"سداد جزء من حساب {peopleComboBox.Text}", null, _voucher.Amount, -1);
-                    _suppliers.Find(c => c.Id == supplierId).Balance = newBalance;
+                    //_suppliers.Find(c => c.Id == supplierId).Balance = newBalance;
+                    _postingData.PostVoucher(_voucher, invoiceId);
                     if (CallingForm != null && CallingForm.GetType().ToString().Contains("Supplier")) CallingForm.UpdatePersonBalance(supplierId, newBalance);
 
                 }

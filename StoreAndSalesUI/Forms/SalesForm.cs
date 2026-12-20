@@ -43,6 +43,7 @@ namespace StoreAndSalesUI.Forms
         private readonly Dictionary<int, string> _itemNameCache = new Dictionary<int, string>();
         private readonly Dictionary<int, string> _unitNameCache = new Dictionary<int, string>();
         private UserLogData _userLogData = new UserLogData();
+        private PostingData _posttingData = new PostingData();
 
         #endregion
 
@@ -380,17 +381,12 @@ namespace StoreAndSalesUI.Forms
         {
             try
             {
-                if (_saleData.CreateSale(_sale))
-                {
-                    SaveSaleVoucher(_sale.Id);
-                    PaymentForm.Record("بيع", _sale.Id, _sale.Total - _sale.Disscount, 1);
-                    _userLogData.AddLog(LoginDataHelper.UserId, $"عملية بيع أصناف للعميل {customersComboBox.Text}");
-                    MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    MessageBox.Show("لم يتم حفظ الفاتورة، يرجى المحاولة مرة أخرى", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+
+                _posttingData.PostSale(_sale);
+                PaymentForm.Record("بيع", _sale.Id, _sale.Total - _sale.Disscount, 1);
+                _userLogData.AddLog(LoginDataHelper.UserId, $"عملية بيع أصناف للعميل {customersComboBox.Text}");
+                MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             }
             catch (Exception ex)
             {

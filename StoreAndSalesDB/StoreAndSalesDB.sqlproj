@@ -164,6 +164,12 @@
     <Build Include="dbo\StoredProcedures\spAddCashMove.sql" />
     <Build Include="dbo\StoredProcedures\spGetCashDay.sql" />
     <Build Include="dbo\StoredProcedures\spGetCashSummary.sql" />
+    <Build Include="dbo\StoredProcedures\spPostSale.sql" />
+    <Build Include="dbo\Tables\SaleDetailType.sql" />
+    <Build Include="dbo\StoredProcedures\spPostPurchase.sql" />
+    <Build Include="dbo\Tables\PurchaseDetailType.sql" />
+    <Build Include="dbo\StoredProcedures\spPostVoucher.sql" />
+    <Build Include="dbo\StoredProcedures\spPostSaleReturn.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="StoreAndSalesDB.refactorlog" />

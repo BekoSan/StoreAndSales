@@ -26,6 +26,7 @@ namespace StoreAndSalesUI.Forms
         private readonly int _userId;
         private readonly int _storeId;
         private readonly SaleData _saleDal;
+        private readonly PostingData _postingData;
         private readonly bool _saleStatus;
         private readonly UserLogData _userLogData;
         private readonly VoucherData _voucherData;
@@ -50,6 +51,7 @@ namespace StoreAndSalesUI.Forms
             _voucherData = new VoucherData();
             _customerData = new CustomerData();
             _storeId = storeId; //_saleDal.GetSaleById(_saleId).StoreId;
+            _postingData = new PostingData();
 
             txtInvoiceNo.Text = saleId.ToString();
             txtCustomer.Text = customerName;
@@ -211,7 +213,7 @@ namespace StoreAndSalesUI.Forms
                 {
                     // عدّل اسم الخاصية حسب الموجود فعلياً في SaleDetail عندك لو مختلف عن ItemId
                     ItemId = itemId,
-                    Quantity = -qty,   // سالب - هذا هو أساس فكرة المرتجع المبسّط
+                    Quantity = qty,   
                     Price = price,
                     UnitId = unitId
                 });
@@ -229,30 +231,30 @@ namespace StoreAndSalesUI.Forms
                 // TransactionScope يضمن أن حفظ الفاتورة، والسند، وتحديث الرصيد
                 // إما تنجح معاً أو تتراجع معاً (تحتاج مرجع System.Transactions في المشروع،
                 // وقد تحتاج خدمة MSDTC مفعّلة لأن الاتصالات منفصلة بين SaleData و VoucherData/CustomerData)
-                using (var scope = new TransactionScope())
-                {
-                    bool created = _saleDal.CreateSale(returnSale);
-                    if (created)
-                    {
-                        if (_saleStatus == false)
-                        {
-                            SaveReturnVoucher(grandTotal);
-                        }
+                //using (var scope = new TransactionScope())
+                //{
+                //bool created = _saleDal.CreateSale(returnSale);
+                //if (created)
+                //{
+                //if (_saleStatus == false)
+                //{
+                //    SaveReturnVoucher(grandTotal);
+                //}
 
-                        
+                _postingData.PostSaleReturn(returnSale.OriginalSaleId, returnSale.UserId, returnSale.SaleDetails);
 
-                        //_saleDal.CreateSaleDetails(returnSale.SaleDetails);
-                        //LogHelper.Log(_userId, "SaleReturn",
-                        //    $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal:N0}");
-                        _userLogData.AddLog(LoginDataHelper.UserId, $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal}");
-                        PaymentForm.Record("مرتجع", _saleId, grandTotal, -1);
+                //_saleDal.CreateSaleDetails(returnSale.SaleDetails);
+                //LogHelper.Log(_userId, "SaleReturn",
+                //    $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal:N0}");
+                _userLogData.AddLog(LoginDataHelper.UserId, $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal}");
+                PaymentForm.Record("مرتجع", _saleId, grandTotal, -1);
 
-                        MessageBox.Show("تم حفظ المرتجع بنجاح", "تم حفظ المرتجع", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        this.DialogResult = DialogResult.OK;
-                        this.Close();
-                    }
-                    scope.Complete();
-                }
+                MessageBox.Show("تم حفظ المرتجع بنجاح", "تم حفظ المرتجع", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+                //}
+                //scope.Complete();
+                //}
             }
             catch (Exception ex)
             {

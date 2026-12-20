@@ -50,6 +50,7 @@
     <Compile Include="DataAccess\CustomerData.cs" />
     <Compile Include="DataAccess\ItemData.cs" />
     <Compile Include="DataAccess\ItemUnitData.cs" />
+    <Compile Include="DataAccess\PostingData.cs" />
     <Compile Include="DataAccess\StoreData.cs" />
     <Compile Include="DataAccess\StoreTransferData.cs" />
     <Compile Include="DataAccess\UserLogData.cs" />
