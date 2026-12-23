@@ -113,7 +113,7 @@ namespace StoreAndSalesUI.Forms
 
         private void DashboardForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            Application.Exit();
+            _loginForm.Logout(this);
         }
 
         private void treasuryButton_Click(object sender, EventArgs e)
