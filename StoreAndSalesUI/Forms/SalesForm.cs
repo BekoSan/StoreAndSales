@@ -382,8 +382,9 @@ namespace StoreAndSalesUI.Forms
             try
             {
 
-                _posttingData.PostSale(_sale);
-                PaymentForm.Record("بيع", _sale.Id, _sale.Total - _sale.Disscount, 1);
+                // Total = صافي المدفوع الآن (بعد الخصم أو بعد استبعاد المتبقي)
+                decimal bank = PaymentForm.AskBank("بيع", _sale.Total);
+                _posttingData.PostSale(_sale, bank);
                 _userLogData.AddLog(LoginDataHelper.UserId, $"عملية بيع أصناف للعميل {customersComboBox.Text}");
                 MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -524,30 +525,6 @@ namespace StoreAndSalesUI.Forms
             ShowReportForm reportViewerForm = new ShowReportForm();
             reportViewerForm.GetSaleId(_sale.Id);
             reportViewerForm.ShowDialog();
-        }
-
-        private void SaveSaleVoucher(int saleId)
-        {
-            if (customersComboBox.SelectedIndex == -1) return;
-
-            if (!isDisscountCheckBox.Checked && disscountTextBox.Text.ParseToDecimal() != 0)
-            {
-                int customerId = customersComboBox.SelectedValue.ToString().ParseToInt();
-                decimal currentBalance = _customers.Find(c => c.Id == customerId).Balance;
-                decimal newBalance = currentBalance + disscountTextBox.Text.ParseToDecimal();
-
-                _voucher = new Voucher
-                {
-                    VoucherType = "R",
-                    Amount = disscountTextBox.Text.ParseToDecimal(),
-                    SaleId = saleId,
-                    CustomerId = customerId,
-                    Notes = $"المتبقي من الفاتورة رقم {saleId}",
-                };
-
-                _voucherData.CreateSaleVoucher(_voucher);
-                _customerData.UpdateBalance(customerId, newBalance);
-            }
         }
 
         #endregion

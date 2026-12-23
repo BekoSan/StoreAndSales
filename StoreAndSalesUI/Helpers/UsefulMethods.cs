@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -11,31 +12,27 @@ namespace StoreAndSalesUI.Helpers
     public static class UsefulMethods
     {
 
+        // تقبل الأرقام وفاصلة عشرية واحدة وحتى 3 منازل عشرية. تحسب النص الناتج بعد
+        // احتساب موضع المؤشر والنص المحدد، فلا تمنع الكتابة الصحيحة ولا تقبل غيرها.
         public static void AcceptJustNumbers(KeyPressEventArgs e, TextBox textBox)
         {
-            if (char.IsControl(e.KeyChar) == false)
-            {
-                if (char.IsDigit(e.KeyChar) || e.KeyChar == '.')
-                {
-                    if (textBox.Text.Contains('.'))
-                    {
+            if (char.IsControl(e.KeyChar)) return;
 
-                        if (textBox.Text.Split('.')[1].Length < 3)
-                        {
-                            if (char.IsDigit(e.KeyChar) == false) e.Handled = true;
-                            else
-                            {
-                                e.Handled = true;
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    e.Handled = true;
-                }
+            if (!(e.KeyChar >= '0' && e.KeyChar <= '9') && e.KeyChar != '.')
+            {
+                e.Handled = true;
+                return;
             }
 
+            string candidate = textBox.Text
+                .Remove(textBox.SelectionStart, textBox.SelectionLength)
+                .Insert(textBox.SelectionStart, e.KeyChar.ToString());
+
+            int dot = candidate.IndexOf('.');
+            bool secondDot = dot >= 0 && candidate.IndexOf('.', dot + 1) >= 0;
+            bool tooManyDecimals = dot >= 0 && candidate.Length - dot - 1 > 3;
+
+            if (secondDot || tooManyDecimals) e.Handled = true;
         }
 
         public static string GetInstalledServerName()
@@ -181,10 +178,19 @@ namespace StoreAndSalesUI.Helpers
 
         public static void LogException(Exception ex)
         {
-            int atIndex = ex.StackTrace.IndexOf("at Sto");
-            int subStringLength = (ex.StackTrace.Length) - atIndex;
+            try
+            {
+                // ex.ToString() يشمل النوع والرسالة والتتبع الكامل والاستثناءات الداخلية
+                string path = GetLogFilePath();
+                if (string.IsNullOrWhiteSpace(path))
+                    path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log.txt");
 
-            new Logger().Log($"{ex.GetType().Name} \n \n {ex.Message} \n \n {ex.StackTrace.Substring(atIndex, subStringLength)}", GetLogFilePath());
+                new Logger().Log(ex.ToString(), path);
+            }
+            catch
+            {
+                // فشل التسجيل يجب ألا يكسر معالجة الخطأ الأصلي
+            }
         }
 
     }

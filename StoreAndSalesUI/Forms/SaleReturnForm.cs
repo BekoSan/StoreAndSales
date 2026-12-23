@@ -241,13 +241,21 @@ namespace StoreAndSalesUI.Forms
                 //    SaveReturnVoucher(grandTotal);
                 //}
 
-                _postingData.PostSaleReturn(returnSale.OriginalSaleId, returnSale.UserId, returnSale.SaleDetails);
+                // المتوقع خروجه نقداً = قيمة المرتجع - ما سيُخصم من دين الفاتورة (لا نقد فيه).
+                // الحساب الفعلي والنهائي يتم في الإجراء المخزن، وهذا فقط لمعرفة سقف مبلغ البنك.
+                var originalSale = _saleDal.GetSaleById(_saleId);
+                decimal remainingDebt = originalSale.IsDisscount ? 0 : originalSale.Disscount;
+                decimal expectedCash = grandTotal - Math.Min(grandTotal, remainingDebt);
+                decimal bank = PaymentForm.AskBank("مرتجع", expectedCash);
+
+                decimal cashRefund;
+                _postingData.PostSaleReturn(returnSale.OriginalSaleId, returnSale.UserId,
+                    returnSale.SaleDetails, bank, out cashRefund);
 
                 //_saleDal.CreateSaleDetails(returnSale.SaleDetails);
                 //LogHelper.Log(_userId, "SaleReturn",
                 //    $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal:N0}");
                 _userLogData.AddLog(LoginDataHelper.UserId, $"إرجاع للفاتورة رقم {_saleId} بقيمة {grandTotal}");
-                PaymentForm.Record("مرتجع", _saleId, grandTotal, -1);
 
                 MessageBox.Show("تم حفظ المرتجع بنجاح", "تم حفظ المرتجع", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.OK;
@@ -268,39 +276,5 @@ namespace StoreAndSalesUI.Forms
             this.Close();
         }
 
-        private void SaveReturnVoucher(decimal grandTotal)
-        {
-            // لا يوجد try/catch هنا عمداً: أي خطأ هنا يجب أن يصعد إلى btnSave_Click
-            // ليُلغى الـ TransactionScope بالكامل بدل أن يُبلع ويظهر نجاح وهمي.
-
-            // لا نخفّض دين العميل بكامل قيمة المرتجع، بل بحدود المتبقي الفعلي على هذه الفاتورة فقط
-            // (نفس طريقة حساب "المتبقي" المستخدمة في شاشة السندات VouchersForm)
-            decimal originalInvoiceDebt = _saleDal.GetSaleById(_saleId).Disscount;
-            decimal alreadyPaidOnInvoice = _voucherData.GetTotalSaleVoucher(_saleId, _customerId, "P");
-            decimal remainingOnInvoice = Math.Max(0, originalInvoiceDebt - alreadyPaidOnInvoice);
-            decimal amountToDeduct = Math.Min(grandTotal, remainingOnInvoice);
-
-            decimal currentBalance = _customerData.GetAllCustomers().Find(c => c.Id == _customerId).Balance;
-            decimal newBalance = currentBalance - amountToDeduct;
-
-            _voucher = new Voucher
-            {
-                VoucherType = "R",
-                Amount = amountToDeduct,
-                SaleId = _saleId,
-                CustomerId = _customerId,
-                Notes = $"تخفيض دين مرتجع فاتورة {_saleId}",
-            };
-
-            _voucherData.CreateSaleVoucher(_voucher);
-            _customerData.UpdateBalance(_customerId, newBalance);
-
-            // تحديث الفاتورة الأصلية نفسها بنفس طريقة VouchersForm عند أي سداد:
-            // المتبقي الجديد = المتبقي قبل المرتجع ناقص ما خُصم الآن، والحالة "مسددة" إذا وصل المتبقي صفر
-            decimal newRemainingOnInvoice = remainingOnInvoice - amountToDeduct;
-            _saleDal.EditSaleDisscount(_saleId, newRemainingOnInvoice);
-            _saleDal.EditSaleStatus(_saleId, newRemainingOnInvoice == 0);
-            _userLogData.AddLog(LoginDataHelper.UserId, $"تخفيض دين مرتجع فاتورة  {_saleId} بقيمة {grandTotal} ");
-        }
     }
 }

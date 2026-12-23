@@ -275,8 +275,8 @@ namespace StoreAndSalesUI.Forms
                 //if (_purchaseData.CreatePurchase(_purchase))
                 //{
                 //    SavePurchaseVoucher(_purchase.Id);
-                    _postingData.PostPurchase(_purchase);
-                    PaymentForm.Record("مشتريات", _purchase.Id, _purchase.Total - _purchase.Disscount, -1);
+                    decimal bank = PaymentForm.AskBank("مشتريات", _purchase.Total);
+                    _postingData.PostPurchase(_purchase, bank);
                     _userLogData.AddLog(LoginDataHelper.UserId, $"تم تسجيل عملية شراء أصناف من المورد {suppliersComboBox.Text} بقيمة {string.Format(totalTextBox.Text, "#,0")} ");
                     MessageBox.Show("تمت الإضافة بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 //}
@@ -362,30 +362,6 @@ namespace StoreAndSalesUI.Forms
             ShowReportForm reportViewerForm = new ShowReportForm();
             reportViewerForm.GetPurshaseId(_purchase.Id);
             reportViewerForm.ShowDialog();
-        }
-
-        private void SavePurchaseVoucher(int purchaseId)
-        {
-            if (suppliersComboBox.SelectedIndex == -1) return;
-
-            if (!isDisscountCheckBox.Checked)
-            {
-                int supplierId = suppliersComboBox.SelectedValue.ToString().ParseToInt();
-                decimal currentBalance = _suppliers.Find(c => c.Id == supplierId).Balance;
-                decimal newBalance = currentBalance + disscountTextBox.Text.ParseToDecimal();
-
-                _voucher = new Voucher
-                {
-                    VoucherType = "R",
-                    Amount = disscountTextBox.Text.ParseToDecimal(),
-                    PurchaseId = purchaseId,
-                    SupplierId = supplierId,
-                    Notes = $"المتبقي من الفاتورة رقم {purchaseId}",
-                };
-
-                _voucherData.CreatePurchaseVoucher(_voucher);
-                _supplierData.UpdateBalance(supplierId, newBalance);
-            }
         }
 
         private bool IsItemAdded(int itemId)

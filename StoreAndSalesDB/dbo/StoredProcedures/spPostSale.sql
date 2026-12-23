@@ -2,12 +2,15 @@
     @CustomerId INT, @StoreId INT, @Total MONEY, @Disscount MONEY,
     @Notes NVARCHAR(2000), @PaymentType BIT, @IsDisscount BIT, @Status BIT, @UserId INT,
     @Details dbo.SaleDetailType READONLY,
+    @Bank MONEY = 0,              -- الجزء المدفوع عبر البنك من المدفوع الآن (@Total)، والباقي نقد
     @SaleId INT OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
     IF NOT EXISTS (SELECT 1 FROM @Details) OR EXISTS (SELECT 1 FROM @Details WHERE Quantity <= 0 OR Price < 0)
         THROW 50001, N'بنود الفاتورة غير صحيحة', 1;
+    IF @Total < 0 OR @Bank < 0 OR @Bank > @Total
+        THROW 50008, N'مبلغ البنك غير صحيح', 1;
 
     BEGIN TRAN;
     INSERT dbo.Sale (CustomerId, StoreId, Total, Disscount, Notes, PaymentType, IsDisscount, [Status], UserId, OriginalSaleId, IsReturn)
@@ -23,5 +26,13 @@ BEGIN
         VALUES (N'R', @Disscount, @SaleId, @CustomerId, CONCAT(N'المتبقي من الفاتورة رقم ', @SaleId));
         UPDATE dbo.Customer SET Balance = Balance + @Disscount WHERE Id = @CustomerId;
     END
+
+    /* الخزينة: Total هو صافي المدفوع الآن في الحالتين (خصم أو متبقٍّ) */
+    IF @Total - @Bank > 0
+        INSERT dbo.CashMove (Account, Amount, Kind, RefId, Notes, UserId)
+        VALUES (1, @Total - @Bank, N'بيع', @SaleId, N'', @UserId);
+    IF @Bank > 0
+        INSERT dbo.CashMove (Account, Amount, Kind, RefId, Notes, UserId)
+        VALUES (2, @Bank, N'بيع', @SaleId, N'', @UserId);
     COMMIT;
 END

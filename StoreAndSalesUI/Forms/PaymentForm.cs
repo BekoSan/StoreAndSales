@@ -16,27 +16,19 @@ namespace StoreAndSalesUI
             AcceptButton = okButton;
         }
 
-        // direction: +1 داخل للخزينة، -1 خارج منها
-        public static void Record(string kind, int? refId, decimal due, int direction)
+        // تسأل المستخدم كم من المبلغ يمر عبر البنك (والباقي نقد) وتعيد مبلغ البنك فقط.
+        // لا تكتب في الخزينة: الكتابة تتم داخل الإجراء المخزن نفسه ضمن نفس المعاملة.
+        public static decimal AskBank(string kind, decimal due)
         {
-            if (due <= 0) return;
+            if (due <= 0) return 0m;
             using (var form = new PaymentForm())
             {
                 form._due = due;
                 form.dueLabel.Text = $"{kind} - المبلغ: {due:N2}";
                 form.cashBox.Value = due;
+                form.cashBox.Enabled = false;   // النقد = المبلغ - البنك
                 form.ShowDialog();
-                try
-                {
-                    var data = new CashData();
-                    data.Add(1, form.cashBox.Value * direction, kind, refId, "", LoginDataHelper.UserId);
-                    data.Add(2, form.bankBox.Value * direction, kind, refId, "", LoginDataHelper.UserId);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("حُفظت العملية لكن لم تُسجل في الخزينة: " + ex.Message);
-                    UsefulMethods.LogException(ex);
-                }
+                return form.bankBox.Value;
             }
         }
 

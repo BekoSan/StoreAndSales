@@ -2,6 +2,8 @@
     @VoucherType NVARCHAR(1), @Amount MONEY,
     @CustomerId INT = NULL, @SupplierId INT = NULL, @InvoiceId INT = NULL,
     @Notes NVARCHAR(2000) = NULL,
+    @UserId INT,
+    @Bank MONEY = 0,              -- الجزء الذي مرّ عبر البنك من @Amount، والباقي نقد
     @VoucherId INT OUTPUT, @NewBalance MONEY OUTPUT
 AS
 BEGIN
@@ -10,6 +12,16 @@ BEGIN
     IF @VoucherType NOT IN (N'R', N'P', N'C') THROW 50003, N'نوع سند غير معروف', 1;
     IF (@CustomerId IS NULL AND @SupplierId IS NULL) OR (@CustomerId IS NOT NULL AND @SupplierId IS NOT NULL)
         THROW 50004, N'حدد عميلاً أو مورداً', 1;
+    IF @Bank < 0 OR @Bank > @Amount THROW 50008, N'مبلغ البنك غير صحيح', 1;
+
+    /* اتجاه الخزينة: +1 داخل، -1 خارج (نفس منطق الشاشة السابق) */
+    DECLARE @Direction INT =
+        CASE WHEN @CustomerId IS NOT NULL
+             THEN CASE WHEN @VoucherType IN (N'R', N'C') THEN 1 ELSE -1 END
+             ELSE CASE WHEN @VoucherType = N'R' THEN 1 ELSE -1 END
+        END;
+    DECLARE @Kind NVARCHAR(50) =
+        CASE @VoucherType WHEN N'R' THEN N'سند استلام' WHEN N'P' THEN N'سند دفع' ELSE N'دفعة على الحساب' END;
 
     BEGIN TRAN;
     IF @InvoiceId IS NOT NULL
@@ -44,5 +56,12 @@ BEGIN
         UPDATE dbo.Supplier
         SET @NewBalance = Balance = Balance + CASE WHEN @VoucherType = N'R' THEN @Amount ELSE -@Amount END
         WHERE Id = @SupplierId;
+
+    IF @Amount - @Bank > 0
+        INSERT dbo.CashMove (Account, Amount, Kind, RefId, Notes, UserId)
+        VALUES (1, @Direction * (@Amount - @Bank), @Kind, @VoucherId, ISNULL(@Notes, N''), @UserId);
+    IF @Bank > 0
+        INSERT dbo.CashMove (Account, Amount, Kind, RefId, Notes, UserId)
+        VALUES (2, @Direction * @Bank, @Kind, @VoucherId, ISNULL(@Notes, N''), @UserId);
     COMMIT;
 END

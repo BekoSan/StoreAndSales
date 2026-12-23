@@ -12,45 +12,52 @@ namespace StoreAndSalesLibrary.DataAccess
     {
         private readonly SqlDataAccess _sql = new SqlDataAccess();
 
-        public void PostSale(Sale s)
+        public void PostSale(Sale s, decimal bank = 0)
         {
             var p = InvoiceParameters(s.StoreId, s.Total, s.Disscount, s.Notes,
                 s.PaymentType, s.IsDisscount, s.Status, s.UserId);
             p.Add("@CustomerId", s.CustomerId);
             p.Add("@Details", ToTable(s.SaleDetails.Select(d => new object[] { d.ItemId, d.UnitId, d.Quantity, d.Price }))
                 .AsTableValuedParameter("dbo.SaleDetailType"));
+            p.Add("@Bank", bank);
             AddOutput(p, "@SaleId");
             Run("dbo.spPostSale", p);
             s.Id = p.Get<int>("@SaleId");
         }
 
-        public void PostPurchase(Purchase x)
+        public void PostPurchase(Purchase x, decimal bank = 0)
         {
             var p = InvoiceParameters(x.StoreId, x.Total, x.Disscount, x.Notes,
                 x.PaymentType, x.IsDisscount, x.Status, x.UserId);
             p.Add("@SupplierId", x.SupplierId);
             p.Add("@Details", ToTable(x.PurchaseDetails.Select(d => new object[] { d.ItemId, d.UnitId, d.Quantity, d.Price }))
                 .AsTableValuedParameter("dbo.PurchaseDetailType"));
+            p.Add("@Bank", bank);
             AddOutput(p, "@PurchaseId");
             Run("dbo.spPostPurchase", p);
             x.Id = p.Get<int>("@PurchaseId");
         }
 
         // الكميات هنا موجبة
-        public int PostSaleReturn(int originalSaleId, int userId, List<SaleDetail> lines)
+        // cashRefund: المبلغ الذي خرج فعلاً من الخزينة (بعد خصم جزء الدين)
+        public int PostSaleReturn(int originalSaleId, int userId, List<SaleDetail> lines,
+            decimal bank, out decimal cashRefund)
         {
             var p = new DynamicParameters();
             p.Add("@OriginalSaleId", originalSaleId);
             p.Add("@UserId", userId);
             p.Add("@Details", ToTable(lines.Select(d => new object[] { d.ItemId, d.UnitId, d.Quantity, d.Price }))
                 .AsTableValuedParameter("dbo.SaleDetailType"));
+            p.Add("@Bank", bank);
             AddOutput(p, "@ReturnId");
+            p.Add("@CashRefund", dbType: DbType.Currency, direction: ParameterDirection.Output);
             Run("dbo.spPostSaleReturn", p);
+            cashRefund = p.Get<decimal>("@CashRefund");
             return p.Get<int>("@ReturnId");
         }
 
         // invoiceId = 0 يعني سنداً غير مرتبط بفاتورة. تعيد الرصيد الجديد
-        public decimal PostVoucher(Voucher v, int invoiceId = 0)
+        public decimal PostVoucher(Voucher v, int invoiceId, int userId, decimal bank)
         {
             var p = new DynamicParameters();
             p.Add("@VoucherType", v.VoucherType);
@@ -59,6 +66,8 @@ namespace StoreAndSalesLibrary.DataAccess
             p.Add("@SupplierId", v.SupplierId == 0 ? (int?)null : v.SupplierId);
             p.Add("@InvoiceId", invoiceId == 0 ? (int?)null : invoiceId);
             p.Add("@Notes", v.Notes);
+            p.Add("@UserId", userId);
+            p.Add("@Bank", bank);
             AddOutput(p, "@VoucherId");
             p.Add("@NewBalance", dbType: DbType.Currency, direction: ParameterDirection.Output);
             Run("dbo.spPostVoucher", p);

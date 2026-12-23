@@ -333,10 +333,11 @@ namespace StoreAndSalesUI.Forms
                     //    UpdateInvoiceStauts();
                     //}
                     //_voucherData.CreateSaleVoucher(_voucher);
-                    if (_voucher.VoucherType == "R" || _voucher.VoucherType == "P") PaymentForm.Record(_voucher.VoucherType == "R" ? "سند استلام" : "سند دفع", null, _voucher.Amount, _voucher.VoucherType == "R" ? 1 : -1);
-                    if (_voucher.VoucherType == "C") PaymentForm.Record($"إستلام جزء من حساب {peopleComboBox.Text}", null, _voucher.Amount, 1);
+                    decimal bankAmount = PaymentForm.AskBank(
+                        _voucher.VoucherType == "R" ? "سند استلام" : _voucher.VoucherType == "P" ? "سند دفع" : $"إستلام جزء من حساب {peopleComboBox.Text}",
+                        _voucher.Amount);
                     //_customers.Find(c => c.Id == customerId).Balance = newBalance;
-                    _postingData.PostVoucher(_voucher, invoiceId);
+                    _postingData.PostVoucher(_voucher, invoiceId, LoginDataHelper.UserId, bankAmount);
                     if (CallingForm != null && CallingForm.GetType().ToString().Contains("Customer")) CallingForm.UpdatePersonBalance(customerId, newBalance);
                 }
                 else
@@ -358,10 +359,11 @@ namespace StoreAndSalesUI.Forms
                     //    UpdateInvoiceStauts();
                     //}
                     //_voucherData.CreatePurchaseVoucher(_voucher);
-                    if (_voucher.VoucherType == "R" || _voucher.VoucherType == "P") PaymentForm.Record(_voucher.VoucherType == "R" ? "سند استلام" : "سند دفع", null, _voucher.Amount, _voucher.VoucherType == "R" ? 1 : -1);
-                    if (_voucher.VoucherType == "C") PaymentForm.Record($"سداد جزء من حساب {peopleComboBox.Text}", null, _voucher.Amount, -1);
+                    decimal bankAmount = PaymentForm.AskBank(
+                        _voucher.VoucherType == "R" ? "سند استلام" : _voucher.VoucherType == "P" ? "سند دفع" : $"سداد جزء من حساب {peopleComboBox.Text}",
+                        _voucher.Amount);
                     //_suppliers.Find(c => c.Id == supplierId).Balance = newBalance;
-                    _postingData.PostVoucher(_voucher, invoiceId);
+                    _postingData.PostVoucher(_voucher, invoiceId, LoginDataHelper.UserId, bankAmount);
                     if (CallingForm != null && CallingForm.GetType().ToString().Contains("Supplier")) CallingForm.UpdatePersonBalance(supplierId, newBalance);
 
                 }
