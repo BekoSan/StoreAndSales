@@ -223,6 +223,7 @@
     <Compile Include="Forms\VouchersForm.Designer.cs">
       <DependentUpon>VouchersForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\DatabaseBackupService.cs" />
     <Compile Include="Helpers\Logger.cs" />
     <Compile Include="Helpers\LoginDataHelper.cs" />
     <Compile Include="Helpers\SaleInvoicePdfExporter.cs" />

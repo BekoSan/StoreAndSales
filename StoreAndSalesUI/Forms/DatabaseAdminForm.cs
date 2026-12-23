@@ -1,9 +1,10 @@
-﻿using System.Data.SqlClient;
+﻿using StoreAndSalesUI.Helpers;
 using System;
-using System.Windows.Forms;
-using System.IO;
-using StoreAndSalesUI.Helpers;
 using System.Configuration;
+using System.Data.SqlClient;
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace StoreAndSalesUI.Forms
 {
@@ -26,8 +27,8 @@ namespace StoreAndSalesUI.Forms
 
         public void BackupDatabase(string backupFilePath)
         {
-          
-            string dbName = _sqStringBuilder.InitialCatalog;
+            string dbFileName = _sqStringBuilder.AttachDBFilename.Replace("|DataDirectory|\\DB\\", "");
+            string dbName = _sqStringBuilder.InitialCatalog.Equals("")  ? dbFileName : _sqStringBuilder.InitialCatalog;
             //string connectionString = ConfigurationManager.ConnectionStrings[UsefulMethods.ConnectionStringName()].ConnectionString;
 
             string query = $@"BACKUP DATABASE [{dbName}] TO DISK = '{backupFilePath}' WITH FORMAT, MEDIANAME = 'Z_SQLServerBackups', NAME = 'Full Backup of {dbName}';";
@@ -50,10 +51,12 @@ namespace StoreAndSalesUI.Forms
 
         public void RestoreDatabase(string backupFilePath, string targetFolder)
         {
-            string dbName = _sqStringBuilder.InitialCatalog; // اسم قاعدة البيانات داخل السيرفر
+            string dbFileName = _sqStringBuilder.AttachDBFilename.Replace("|DataDirectory|\\DB\\","");
+            string dbName = _sqStringBuilder.InitialCatalog.Equals("") ? dbFileName : _sqStringBuilder.InitialCatalog;
+
             //string logicalNameMdf = $"{dbName}_Data"; // الاسم المنطقي لملف البيانات
             //string logicalNameLog = $"{dbName}_Log"; // الاسم المنطقي لملف السجل
-            
+
             // إنشاء المسارات الكاملة للملفات الجديدة
             string newMdfPath = Path.Combine(targetFolder, dbName + ".mdf");
             string newLdfPath = Path.Combine(targetFolder, dbName + ".ldf");
@@ -86,25 +89,64 @@ namespace StoreAndSalesUI.Forms
 
         #endregion
 
-        private void backupButton_Click(object sender, EventArgs e)
+        private async void backupButton_Click(object sender, EventArgs e)
         {
-            SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Title = "حدد مكان حفظ النسخة الإحتياطية";
-            sfd.Filter = "Backup Files (*.bak)|*.bak";
-            if (sfd.ShowDialog() == DialogResult.OK)
+            using (var sfd = new SaveFileDialog())
             {
-                BackupDatabase(sfd.FileName);
+                sfd.Title = "حدد مكان حفظ النسخة الاحتياطية";
+                sfd.Filter = "Backup Files (*.bak)|*.bak";
+                sfd.InitialDirectory = DatabaseBackupService.BackupFolder;
+                sfd.FileName = "StoreAndSales_" + DateTime.Now.ToString("yyyy-MM-dd_HHmm") + ".bak";
+                if (sfd.ShowDialog() != DialogResult.OK) return;
+
+                string path = sfd.FileName;
+                try
+                {
+                    Enabled = false; UseWaitCursor = true;
+                    await Task.Run(() => DatabaseBackupService.Backup(path));
+                    MessageBox.Show("تمت النسخة الاحتياطية وتم التحقق من سلامتها", "نجاح",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    UsefulMethods.LogException(ex);
+                    MessageBox.Show("فشل النسخ الاحتياطي:\n" + ex.Message, "خطأ",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                finally { Enabled = true; UseWaitCursor = false; }
             }
         }
 
-        private void restoreButton_Click(object sender, EventArgs e)
+        private async void restoreButton_Click(object sender, EventArgs e)
         {
-            OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Title = "إختيار ملف قاعدة البيانات للإستراجاع";
-            ofd.Filter = "Backup Files (*.bak)|*.bak";
-            if (ofd.ShowDialog() == DialogResult.OK)
+            using (var ofd = new OpenFileDialog())
             {
-                RestoreDatabase(ofd.FileName,Application.StartupPath+@"\DB");
+                ofd.Title = "اختيار ملف النسخة الاحتياطية";
+                ofd.Filter = "Backup Files (*.bak)|*.bak";
+                if (ofd.ShowDialog() != DialogResult.OK) return;
+
+                if (MessageBox.Show(
+                    "ستُستبدل كل البيانات الحالية ببيانات هذه النسخة، وسيُغلق البرنامج ويُعاد تشغيله.\nيُؤخذ نسخة أمان تلقائياً قبل الاستعادة. المتابعة؟",
+                    "تأكيد الاستعادة", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                    return;
+
+                string path = ofd.FileName;
+                try
+                {
+                    Enabled = false; UseWaitCursor = true;
+                    string safety = await Task.Run(() => DatabaseBackupService.Restore(path));
+                    MessageBox.Show("تمت الاستعادة بنجاح.\nنسخة الأمان السابقة:\n" + safety, "نجاح",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Application.Restart();
+                }
+                catch (Exception ex)
+                {
+                    UsefulMethods.LogException(ex);
+                    MessageBox.Show("فشلت الاستعادة:\n" + ex.Message +
+                        "\nإن ظهرت القاعدة تالفة فاستعدها من آخر ملف PreRestore في مجلد Backups.",
+                        "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                finally { Enabled = true; UseWaitCursor = false; }
             }
         }
     }
