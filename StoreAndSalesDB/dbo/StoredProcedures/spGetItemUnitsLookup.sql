@@ -4,7 +4,7 @@
 AS
 BEGIN
 
-Select iu.Id as "ItemUnitId", u.Id as "Id",UnitName,UnitPrice from Unit u inner join ItemUnit iu
+Select iu.Id as "ItemUnitId", u.Id as "Id",UnitName,UnitPrice,iu.ConversionFactor from Unit u inner join ItemUnit iu
 on 
 u.Id = iu.UnitId
 

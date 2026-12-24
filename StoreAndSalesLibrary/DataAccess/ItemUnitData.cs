@@ -11,12 +11,13 @@ namespace StoreAndSalesLibrary.DataAccess
 
         private SqlDataAccess _sql = new SqlDataAccess();
 
-        public void EditItemUnitPrice(int itemId, int unitId, decimal unitPrice)
+        public void EditItemUnitPrice(int itemId, int unitId, decimal unitPrice, decimal? conversionFactor)
         {
             var p = new DynamicParameters();
             p.Add("@ItemId", itemId);
             p.Add("@UnitId", unitId);
             p.Add("@UnitPrice", unitPrice);
+            p.Add("@ConversionFactor", conversionFactor);
 
             _sql.SaveData("spEditItemUnitPrice", p, _sql.GetConnectionName());
         }

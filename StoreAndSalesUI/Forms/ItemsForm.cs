@@ -70,10 +70,19 @@ namespace StoreAndSalesUI.Forms
                         Id = dgvRow.Cells[1].Value.ToString().ParseToInt(),
                         ItemId = _item.Id,
                         UnitId = dgvRow.Cells[0].Value.ToString().ParseToInt(),
-                        UnitPrice = dgvRow.Cells[3].Value.ToString().ParseToDecimal()
+                        UnitPrice = dgvRow.Cells[3].Value.ToString().ParseToDecimal(),
+                        ConversionFactor = ReadConversionFactor(dgvRow)
                     });
                 }
             }
+        }
+
+        // خلية المعامل: فارغة = غير محدد، وأي نص غير رقمي يُعد 0 فيرفضه التحقق لاحقاً
+        private static decimal? ReadConversionFactor(DataGridViewRow dgvRow)
+        {
+            string text = Convert.ToString(dgvRow.Cells[4].Value);
+            if (string.IsNullOrWhiteSpace(text)) return null;
+            return text.Trim().ParseToDecimal();
         }
 
         private void LoadItems()
@@ -329,7 +338,7 @@ namespace StoreAndSalesUI.Forms
 
             _itemUnits.ForEach(itemUnit =>
             {
-                itemUnitsDataGridView.Rows.Add(itemUnit.Id, itemUnit.ItemUnitId, itemUnit.UnitName, itemUnit.UnitPrice);
+                itemUnitsDataGridView.Rows.Add(itemUnit.Id, itemUnit.ItemUnitId, itemUnit.UnitName, itemUnit.UnitPrice, itemUnit.ConversionFactor);
             });
         }
 
@@ -355,7 +364,7 @@ namespace StoreAndSalesUI.Forms
         private void LoadDefaultUnit()
         {
             var unit = _unitData.GetUnitById(UsefulMethods.GetDefaultUnitId());
-            itemUnitsDataGridView.Rows.Add(unit.Id, 0, unit.UnitName, 0);
+            itemUnitsDataGridView.Rows.Add(unit.Id, 0, unit.UnitName, 0, 1);   // الوحدة الأساسية معاملها 1
         }
 
         private bool IsValidData()
@@ -380,6 +389,14 @@ namespace StoreAndSalesUI.Forms
                 MessageBox.Show("يجب إضافة وحدة على الأقل للصنف", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 output = false;
                 addUnitButton.Focus();
+            }
+            else if (_item.ItemUnits.Count > 1
+                && _item.ItemUnits.Any(unit => !unit.ConversionFactor.HasValue || unit.ConversionFactor.Value <= 0))
+            {
+                MessageBox.Show("عند وجود أكثر من وحدة يجب إدخال عمود (تعادل) لكل وحدة بقيمة أكبر من صفر.\nمثال: الحبة = 1 ، الكرتونة = 12",
+                    "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                output = false;
+                itemUnitsDataGridView.Focus();
             }
 
             return output;
@@ -505,11 +522,11 @@ namespace StoreAndSalesUI.Forms
             if (itemUnitsDataGridView.Rows.Count > 0)
             {
                 if (IsUnitDublicated(unit.Id) == false)
-                    itemUnitsDataGridView.Rows.Add(unit.Id, 0, unit.UnitName, 0);
+                    itemUnitsDataGridView.Rows.Add(unit.Id, 0, unit.UnitName, 0, null);
             }
             else
             {
-                itemUnitsDataGridView.Rows.Add(unit.Id, 0, unit.UnitName, 0);
+                itemUnitsDataGridView.Rows.Add(unit.Id, 0, unit.UnitName, 0, null);
             }
         }
 

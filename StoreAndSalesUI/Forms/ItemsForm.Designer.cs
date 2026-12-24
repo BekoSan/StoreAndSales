@@ -53,6 +53,7 @@
             this.itemUnitIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.unitNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.unitPriceColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.conversionFactorColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.itemNameLabel = new System.Windows.Forms.Label();
             this.reorderLevelLabel = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -152,7 +153,8 @@
             this.unitIdColumn,
             this.itemUnitIdColumn,
             this.unitNameColumn,
-            this.unitPriceColumn});
+            this.unitPriceColumn,
+            this.conversionFactorColumn});
             dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle7.Font = new System.Drawing.Font("Arial", 10F);
@@ -225,6 +227,17 @@
             this.unitPriceColumn.MinimumWidth = 6;
             this.unitPriceColumn.Name = "unitPriceColumn";
             this.unitPriceColumn.Width = 95;
+            // 
+            // conversionFactorColumn
+            // 
+            this.conversionFactorColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.conversionFactorColumn.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.conversionFactorColumn.DefaultCellStyle.Format = "0.####";
+            this.conversionFactorColumn.HeaderText = "تعادل";
+            this.conversionFactorColumn.MinimumWidth = 6;
+            this.conversionFactorColumn.Name = "conversionFactorColumn";
+            this.conversionFactorColumn.ToolTipText = "عدد الوحدات الأساسية داخل هذه الوحدة. مثال: الحبة = 1 ، الكرتونة = 12";
+            this.conversionFactorColumn.Width = 80;
             // 
             // itemNameLabel
             // 
@@ -723,6 +736,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn itemUnitIdColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn unitNameColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn unitPriceColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn conversionFactorColumn;
         private System.Windows.Forms.Label searchLabel;
         private System.Windows.Forms.TextBox searchTextBox;
         private System.Windows.Forms.Button sortItemsButton;

@@ -2,12 +2,13 @@
 @Id int = 0 output,
 @ItemId int,
 @UnitId int,
-@UnitPrice money
+@UnitPrice money,
+@ConversionFactor decimal(18,4) = NULL
 
 As
 BEGIN
 
-Insert Into ItemUnit(ItemId,UnitId,UnitPrice) Values(@ItemId,@UnitId,@UnitPrice)
+Insert Into ItemUnit(ItemId,UnitId,UnitPrice,ConversionFactor) Values(@ItemId,@UnitId,@UnitPrice,@ConversionFactor)
 
 Select @Id = SCOPE_IDENTITY()
 END

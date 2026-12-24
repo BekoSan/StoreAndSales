@@ -92,6 +92,7 @@ namespace StoreAndSalesLibrary.DataAccess
                         cmd.Parameters.Add("@ItemId", SqlDbType.Int).Value = _itemId;
                         cmd.Parameters.Add("@UnitId", SqlDbType.Int).Value = itemUnit.UnitId;
                         cmd.Parameters.Add("@UnitPrice", SqlDbType.Money).Value = itemUnit.UnitPrice;
+                        AddConversionFactor(cmd, itemUnit);
 
                         cmd.ExecuteNonQuery();
                     }
@@ -101,8 +102,17 @@ namespace StoreAndSalesLibrary.DataAccess
             catch
             {
                 _transaction.Rollback();
-                //TODO: Log the Exception
+                throw; // كان الخطأ يُبتلع فتظهر رسالة "تمت الإضافة بنجاح" رغم التراجع عن الحفظ
             }
+        }
+
+        // المعامل decimal(18,4): لا بد من تحديد الدقة والمنازل وإلا قُرّب إلى عدد صحيح
+        private static void AddConversionFactor(SqlCommand cmd, ItemUnit itemUnit)
+        {
+            SqlParameter factor = cmd.Parameters.Add("@ConversionFactor", SqlDbType.Decimal);
+            factor.Precision = 18;
+            factor.Scale = 4;
+            factor.Value = itemUnit.ConversionFactor.HasValue ? (object)itemUnit.ConversionFactor.Value : DBNull.Value;
         }
 
         public void CreateItemUnit(ItemUnit itemUnit)
@@ -114,6 +124,7 @@ namespace StoreAndSalesLibrary.DataAccess
                 cmd.Parameters.Add("@ItemId", SqlDbType.Int).Value = _itemId;
                 cmd.Parameters.Add("@UnitId", SqlDbType.Int).Value = itemUnit.UnitId;
                 cmd.Parameters.Add("@UnitPrice", SqlDbType.Money).Value = itemUnit.UnitPrice;
+                AddConversionFactor(cmd, itemUnit);
 
                 cmd.ExecuteNonQuery();
             }
@@ -138,6 +149,7 @@ namespace StoreAndSalesLibrary.DataAccess
                             cmd.Parameters.Add("@ItemId", SqlDbType.Int).Value = _itemId;
                             cmd.Parameters.Add("@UnitId", SqlDbType.Int).Value = itemUnit.UnitId;
                             cmd.Parameters.Add("@UnitPrice", SqlDbType.Money).Value = itemUnit.UnitPrice;
+                            AddConversionFactor(cmd, itemUnit);
 
                             cmd.ExecuteNonQuery();
                         }
@@ -148,7 +160,7 @@ namespace StoreAndSalesLibrary.DataAccess
             catch
             {
                 _transaction.Rollback();
-                //TODO: Log the Exception
+                throw;
             }
         }
 

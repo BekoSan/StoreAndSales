@@ -3,44 +3,10 @@
 	@UnitId int,
 	@FilterDate datetime2(7)
 AS
-Declare
-@PurchaseQuantity int,
-@SaleQuantity int,
-@Output int
 BEGIN
+    SET NOCOUNT ON;
 
---Get Purchase Quantity
-Select @PurchaseQuantity = Sum(Quantity) from PurchaseDetail pd
-inner join
-Purchase p 
-on p.Id = pd.PurchaseId
-Where 
-ItemId = @ItemId
-and 
-UnitId = @UnitId
-and 
-p.PurchaseDate > @FilterDate
-
-Set @PurchaseQuantity = ISNULL(@PurchaseQuantity,0)
-
---Get Sale Quantity
-Select @SaleQuantity = Sum(Quantity) from SaleDetail sd
-inner join 
-Sale s
-on s.Id = sd.SaleId
-Where 
-ItemId = @ItemId
-and 
-UnitId = @UnitId
-and 
-s.SaleDate > @FilterDate
-
-Set @SaleQuantity = ISNULL(@SaleQuantity,0)
-
-Set @Output = (@PurchaseQuantity - @SaleQuantity)
-
-if (@Output < 0) Set @Output = 0
-
-Select @Output as 'ItemQuantity'
-
+    SELECT ISNULL((SELECT CASE WHEN Quantity < 0 THEN 0 ELSE Quantity END
+                   FROM dbo.fnItemUnitStock(NULL, @FilterDate, 0, @ItemId)
+                   WHERE UnitId = @UnitId), 0) AS ItemQuantity;
 END

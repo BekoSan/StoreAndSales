@@ -1,4 +1,4 @@
-CREATE PROCEDURE [dbo].[spCreateStoreTransferDetail]
+﻿CREATE PROCEDURE [dbo].[spCreateStoreTransferDetail]
     @Id INT = 0 OUTPUT,
     @TransferId INT,
     @ItemId INT,
@@ -17,41 +17,14 @@ BEGIN
     IF @FromStoreId IS NULL
         THROW 51004, N'عملية الترحيل غير موجودة.', 1;
 
-    ;WITH Purchases AS
-    (
-        SELECT SUM(pd.Quantity) AS Quantity
-        FROM dbo.PurchaseDetail pd
-        INNER JOIN dbo.Purchase p ON p.Id = pd.PurchaseId
-        WHERE p.StoreId = @FromStoreId AND pd.ItemId = @ItemId AND pd.UnitId = @UnitId
-    ),
-    Sales AS
-    (
-        SELECT SUM(sd.Quantity) AS Quantity
-        FROM dbo.SaleDetail sd
-        INNER JOIN dbo.Sale s ON s.Id = sd.SaleId
-        WHERE s.StoreId = @FromStoreId AND sd.ItemId = @ItemId AND sd.UnitId = @UnitId
-    ),
-    OutgoingTransfers AS
-    (
-        SELECT SUM(td.Quantity) AS Quantity
-        FROM dbo.StoreTransferDetail td
-        INNER JOIN dbo.StoreTransfer t ON t.Id = td.TransferId
-        WHERE t.FromStoreId = @FromStoreId AND td.ItemId = @ItemId AND td.UnitId = @UnitId
-    ),
-    IncomingTransfers AS
-    (
-        SELECT SUM(td.Quantity) AS Quantity
-        FROM dbo.StoreTransferDetail td
-        INNER JOIN dbo.StoreTransfer t ON t.Id = td.TransferId
-        WHERE t.ToStoreId = @FromStoreId AND td.ItemId = @ItemId AND td.UnitId = @UnitId
-    )
-    SELECT @Quantity = @Quantity
-    WHERE ISNULL((SELECT Quantity FROM Purchases), 0)
-        - ISNULL((SELECT Quantity FROM Sales), 0)
-        - ISNULL((SELECT Quantity FROM OutgoingTransfers), 0)
-        + ISNULL((SELECT Quantity FROM IncomingTransfers), 0) >= @Quantity;
+    -- يقفل صف المخزن المصدر حتى نهاية المعاملة، فلا يخرج ترحيلان متزامنان من نفس الرصيد
+    SELECT @FromStoreId = Id FROM dbo.Store WITH (UPDLOCK, HOLDLOCK) WHERE Id = @FromStoreId;
 
-    IF @@ROWCOUNT = 0
+    -- الرصيد يُحسب بالوحدة الأساسية ثم يُحوَّل لوحدة هذا الترحيل
+    DECLARE @Available INT = ISNULL(
+        (SELECT Quantity FROM dbo.fnItemUnitStock(@FromStoreId, NULL, 0, @ItemId) WHERE UnitId = @UnitId), 0);
+
+    IF @Available < @Quantity
         THROW 51005, N'الكمية المطلوبة أكبر من الرصيد المتاح في المخزن المصدر.', 1;
 
     INSERT INTO dbo.StoreTransferDetail (TransferId, ItemId, UnitId, Quantity)

@@ -60,6 +60,8 @@
     <Folder Include="dbo\Tables" />
     <Folder Include="dbo\StoredProcedures" />
     <Folder Include="PublishLocations" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="dbo\Functions\" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Item.sql" />
@@ -108,6 +110,8 @@
     <Build Include="dbo\StoredProcedures\spPurchaseLookup.sql" />
     <Build Include="dbo\StoredProcedures\spSaleLookup.sql" />
     <Build Include="dbo\StoredProcedures\spGetItemUnitsLookup.sql" />
+    <Build Include="dbo\Views\vItemUnitFactor.sql" />
+    <Build Include="dbo\Functions\fnItemUnitStock.sql" />
     <Build Include="dbo\StoredProcedures\spArchiveItem.sql" />
     <Build Include="dbo\StoredProcedures\spGetAllSuppliers.sql" />
     <Build Include="dbo\StoredProcedures\spGetUnitById.sql" />

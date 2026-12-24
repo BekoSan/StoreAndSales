@@ -6,5 +6,6 @@
         public int Id { get; set; }
         public string UnitName { get; set; }
         public decimal UnitPrice { get; set; }
+        public decimal? ConversionFactor { get; set; }
     }
 }
