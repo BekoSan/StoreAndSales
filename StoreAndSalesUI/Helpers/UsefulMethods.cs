@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using StoreAndSalesLibrary.Internal;
 using System;
 using System.Configuration;
 using System.IO;
@@ -122,7 +123,7 @@ namespace StoreAndSalesUI.Helpers
 
         public static string ConnectionStringName()
         {
-            return ConfigurationManager.AppSettings["ConnectionName"];
+            return ConnectionSettings.Name;
         }
 
         public static int GetDefaultUnitId()

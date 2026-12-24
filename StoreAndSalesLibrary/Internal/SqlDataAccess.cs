@@ -12,7 +12,7 @@ namespace StoreAndSalesLibrary.Internal
 
         public string GetConnectionName()
         {
-            return ConfigurationManager.AppSettings["ConnectionName"];
+            return ConnectionSettings.Name;
         }
 
         public string GetConnectionString(string name)

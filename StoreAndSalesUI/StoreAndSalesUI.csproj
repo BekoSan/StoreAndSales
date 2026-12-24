@@ -53,10 +53,10 @@
       <HintPath>..\packages\FastReport.Compat.2026.2.8\lib\net462\FastReport.Compat.dll</HintPath>
     </Reference>
     <Reference Include="FoxLearn.License">
-      <HintPath>..\..\AI Help\Forms\StoreAndSalesUI_Performance_Updated\StoreAndSales\StoreAndSalesUI\FoxLearn.License.dll</HintPath>
+      <HintPath>..\lib\FoxLearn.License.dll</HintPath>
     </Reference>
     <Reference Include="MicroVisionTrailMaker">
-      <HintPath>..\..\AI Help\Forms\StoreAndSalesUI_Performance_Updated\StoreAndSales\StoreAndSalesUI\MicroVisionTrailMaker.dll</HintPath>
+      <HintPath>..\lib\MicroVisionTrailMaker.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
@@ -406,5 +406,9 @@
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\FastReport.OpenSource.2026.2.8\build\FastReport.OpenSource.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\FastReport.OpenSource.2026.2.8\build\FastReport.OpenSource.props'))" />
+  </Target>
+  <!-- يوقف البناء برسالة واضحة إن غابت مكتبتا الترخيص (بدل أخطاء CS0246 المربكة) -->
+  <Target Name="EnsureLibFolder" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\..\lib\FoxLearn.License.dll') Or !Exists('$(MSBuildProjectDirectory)\..\lib\MicroVisionTrailMaker.dll')" Text="ملفا الترخيص ناقصان: ضع FoxLearn.License.dll و MicroVisionTrailMaker.dll في مجلد lib بجوار ملف الحل (راجع lib\README.md)." />
   </Target>
 </Project>

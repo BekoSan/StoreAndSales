@@ -63,6 +63,7 @@
     <Compile Include="DataAccess\UserData.cs" />
     <Compile Include="DataAccess\VoucherData.cs" />
     <Compile Include="Internal\PasswordHasher.cs" />
+    <Compile Include="Internal\ConnectionSettings.cs" />
     <Compile Include="Internal\SqlDataAccess.cs" />
     <Compile Include="Models\CashMove.cs" />
     <Compile Include="Models\Customer.cs" />

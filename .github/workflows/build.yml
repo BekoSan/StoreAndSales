@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: [ NewUI, main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    permissions:
+      contents: write   # لإنشاء الإصدار عند وسم v*
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+      - uses: nuget/setup-nuget@v2
+
+      - name: Restore packages
+        run: nuget restore StoreAndSales.sln
+
+      # مشروع قاعدة البيانات (SSDT) لا يُبنى على الـ runner، فنبني التطبيق ومكتبته فقط
+      - name: Build
+        run: msbuild StoreAndSalesUI\StoreAndSalesUI.csproj /p:Configuration=Release /m /v:minimal
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { "build-$($env:GITHUB_RUN_NUMBER)" }
+          7z a -tzip "StoreAndSales-$name.zip" ".\StoreAndSalesUI\bin\Release\*" "-xr!*.pdb" "-xr!*.vshost.*"
+          "ZIP_NAME=StoreAndSales-$name.zip" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ZIP_NAME }}
+          path: ${{ env.ZIP_NAME }}
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP_NAME }}

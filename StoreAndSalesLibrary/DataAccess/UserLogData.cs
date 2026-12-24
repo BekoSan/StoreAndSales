@@ -1,3 +1,4 @@
+using StoreAndSalesLibrary.Internal;
 using StoreAndSalesLibrary.Models;
 using System;
 using System.Collections.Generic;
@@ -23,7 +24,7 @@ namespace StoreAndSalesLibrary.DataAccess
         /// </summary>
         public UserLogData()
         {
-            _connectionString = ConfigurationManager.ConnectionStrings[ConfigurationManager.AppSettings["ConnectionName"]].ConnectionString;
+            _connectionString = ConfigurationManager.ConnectionStrings[ConnectionSettings.Name].ConnectionString;
         }
 
         /// <summary>يسمح بتمرير سلسلة اتصال مخصصة مباشرة</summary>
