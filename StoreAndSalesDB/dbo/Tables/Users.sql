@@ -1,7 +1,7 @@
 ﻿CREATE TABLE [dbo].[Users](
 	[Id] [int] IDENTITY(1,1) NOT NULL,
 	[UserName] [nvarchar](50) NOT NULL,
-	[Password] [nvarchar](8) NOT NULL,
+	[Password] [nvarchar](200) NOT NULL,
 	[Status] [bit] NOT NULL,
 	[RoleId] [int] NOT NULL,
  CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 

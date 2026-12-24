@@ -125,6 +125,8 @@
     <Build Include="dbo\StoredProcedures\sp_RemoveUser.sql" />
     <Build Include="dbo\StoredProcedures\sp_GetUserById.sql" />
     <Build Include="dbo\StoredProcedures\sp_Login.sql" />
+    <Build Include="dbo\StoredProcedures\sp_GetUsersForPasswordMigration.sql" />
+    <Build Include="dbo\StoredProcedures\sp_MigrateUserPassword.sql" />
     <Build Include="dbo\StoredProcedures\sp_GetAllRoles.sql" />
     <Build Include="dbo\StoredProcedures\spEditSaleStatus.sql" />
     <Build Include="dbo\StoredProcedures\spEditPurchaseStatus.sql" />

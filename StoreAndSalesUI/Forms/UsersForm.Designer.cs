@@ -104,7 +104,7 @@
             this.passwordTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.passwordTextBox.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
             this.passwordTextBox.Location = new System.Drawing.Point(15, 117);
-            this.passwordTextBox.MaxLength = 10;
+            this.passwordTextBox.MaxLength = 64;
             this.passwordTextBox.Name = "passwordTextBox";
             this.passwordTextBox.Size = new System.Drawing.Size(267, 29);
             this.passwordTextBox.TabIndex = 18;
@@ -127,7 +127,7 @@
             this.repeatPasswordTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.repeatPasswordTextBox.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
             this.repeatPasswordTextBox.Location = new System.Drawing.Point(15, 188);
-            this.repeatPasswordTextBox.MaxLength = 10;
+            this.repeatPasswordTextBox.MaxLength = 64;
             this.repeatPasswordTextBox.Name = "repeatPasswordTextBox";
             this.repeatPasswordTextBox.Size = new System.Drawing.Size(267, 29);
             this.repeatPasswordTextBox.TabIndex = 20;

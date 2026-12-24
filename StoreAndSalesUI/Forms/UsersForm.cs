@@ -50,33 +50,28 @@ namespace StoreAndSalesUI.Forms
             rolesComboBox.SelectedIndex = -1;
         }
 
+        private const int MinPasswordLength = 6;
+
+        // عند تعديل مستخدم موجود، ترك الحقلين فارغين يبقي كلمة مروره الحالية
+        private bool KeepsCurrentPassword()
+        {
+            return _isUserSelected
+                && passwordTextBox.Text.Length == 0
+                && repeatPasswordTextBox.Text.Length == 0;
+        }
+
         private bool ValidateForm()
         {
-            bool output = true;
+            if (userNameTextBox.Text.Trim().Length == 0) return false;
+            if (rolesComboBox.SelectedIndex == -1) return false;
 
-            if (userNameTextBox.Text.Trim().Length == 0)
-            {
-                output = false;
-            }
-            else if (passwordTextBox.Text.Trim().Length == 0)
-            {
-                output = false;
-            }
-            else if (repeatPasswordTextBox.Text.Trim().Length == 0)
-            {
-                output = false;
-            }
-            else if (rolesComboBox.SelectedIndex == -1)
-            {
-                output = false;
-            }
-            else if (!IsSamePassword(passwordTextBox.Text, repeatPasswordTextBox.Text))
-            {
-                output = false;
-            }
+            if (KeepsCurrentPassword()) return true;
 
-            return output;
+            if (passwordTextBox.Text.Trim().Length == 0) return false;
+            if (repeatPasswordTextBox.Text.Trim().Length == 0) return false;
+            if (!IsSamePassword(passwordTextBox.Text, repeatPasswordTextBox.Text)) return false;
 
+            return passwordTextBox.Text.Length >= MinPasswordLength;
         }
 
         private void CollectFormData()
@@ -183,7 +178,10 @@ namespace StoreAndSalesUI.Forms
                         MessageBox.Show("الكلمتان غير متطابقتان", "كلمة المرور", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     else
                     {
-                        MessageBox.Show("تأكد من إدخال جميع الحقول", "الإدخال", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        if (passwordTextBox.Text.Length > 0 && passwordTextBox.Text.Length < MinPasswordLength)
+                            MessageBox.Show($"كلمة المرور يجب ألا تقل عن {MinPasswordLength} أحرف", "كلمة المرور", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        else
+                            MessageBox.Show("تأكد من إدخال جميع الحقول", "الإدخال", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
 
@@ -225,7 +223,8 @@ namespace StoreAndSalesUI.Forms
         private void LoadUserData()
         {
             userNameTextBox.Text = _user.UserName;
-            passwordTextBox.Text = _user.Password;
+            // لا تُعرض كلمة المرور. اتركها فارغة للإبقاء على الحالية
+            passwordTextBox.Clear();
             repeatPasswordTextBox.Clear();
             rolesComboBox.SelectedValue = _user.RoleId;
         }
