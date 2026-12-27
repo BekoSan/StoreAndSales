@@ -95,10 +95,12 @@ namespace StoreAndSalesUI.Forms
 
                     if (IsUserExsist())
                     {;
+                        // قبل Hide: إن فشل تحميل الصلاحيات تبقى شاشة الدخول ظاهرة مع رسالة الخطأ
+                        UserSession.Start(_user.Id, _user.RoleId);
                         Hide();
                         _userLogData.AddLog(_user.Id, "تم تسجيل الدخول للنظام");
                         LoginDataHelper.UserId = _user.Id;
-                        LoadSession(_user.RoleId);
+                        LoadSession();
                         ClearForm();
                     }
                     else
@@ -117,9 +119,9 @@ namespace StoreAndSalesUI.Forms
             }
         }
 
-        void LoadSession(int roleId)
+        void LoadSession()
         {
-            DashboardForm dashboard = new DashboardForm(roleId,this);
+            DashboardForm dashboard = new DashboardForm(this);
             dashboard.ShowDialog(); 
         }
 
@@ -127,6 +129,7 @@ namespace StoreAndSalesUI.Forms
 
         public void Logout(Form form)
         {
+            UserSession.End();
             form.Hide();
             Show();
         }

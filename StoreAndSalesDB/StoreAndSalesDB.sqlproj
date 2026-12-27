@@ -172,6 +172,13 @@
     <Build Include="dbo\StoredProcedures\spGetCashSummary.sql" />
     <Build Include="dbo\StoredProcedures\spPostSale.sql" />
     <Build Include="dbo\Tables\SaleDetailType.sql" />
+    <Build Include="dbo\Tables\RolePermissions.sql" />
+    <Build Include="dbo\Tables\PermissionListType.sql" />
+    <Build Include="dbo\Functions\fnUserHasPermission.sql" />
+    <Build Include="dbo\StoredProcedures\sp_GetRolePermissions.sql" />
+    <Build Include="dbo\StoredProcedures\sp_SaveRolePermissions.sql" />
+    <Build Include="dbo\StoredProcedures\sp_CreateRole.sql" />
+    <Build Include="dbo\StoredProcedures\sp_DeleteRole.sql" />
     <Build Include="dbo\StoredProcedures\spPostPurchase.sql" />
     <Build Include="dbo\Tables\PurchaseDetailType.sql" />
     <Build Include="dbo\StoredProcedures\spPostVoucher.sql" />
@@ -179,6 +186,7 @@
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="StoreAndSalesDB.refactorlog" />
+    <PostDeploy Include="Script.PostDeployment.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PublishLocations\StoreAndSalesDB.publish.xml" />

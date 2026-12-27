@@ -159,6 +159,7 @@ namespace StoreAndSalesUI.Forms
         private void ArchiveCustomer()
         {
             if (_customer.Id == 0) return;
+            if (!UserSession.Require(Permission.DeleteRecords)) return;
             if (MessageBox.Show("سيتم حــذف البيانات ، هل أنت متأكد؟", "تأكيد الحــذف",
              MessageBoxButtons.YesNo, MessageBoxIcon.Question,
              MessageBoxDefaultButton.Button2) == DialogResult.No) return;
@@ -276,6 +277,7 @@ namespace StoreAndSalesUI.Forms
 
         private void payDebtButton_Click(object sender, EventArgs e)
         {
+            if (!UserSession.Require(Permission.Vouchers)) return;
             new VouchersForm(this).ShowDialog();
         }
 

@@ -7,6 +7,8 @@
 AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
+    IF dbo.fnUserHasPermission(@UserId, N'SaleReturns') = 0
+        THROW 52001, N'ليس لديك صلاحية تنفيذ هذه العملية.', 1;
     DECLARE @CustomerId INT, @StoreId INT, @Remaining MONEY, @Ratio DECIMAL(19,10),
             @Raw DECIMAL(19,4), @Value MONEY, @Credit MONEY, @BankUsed MONEY;
 

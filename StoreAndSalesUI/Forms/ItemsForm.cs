@@ -457,6 +457,7 @@ namespace StoreAndSalesUI.Forms
         private void ArchiveItem()
         {
             if (_item.Id == 0) return;
+            if (!UserSession.Require(Permission.DeleteRecords)) return;
             try
             {
                 if (MessageBox.Show("هل أنت متأكد من الحــذف؟", "تأكيد الحــذف",

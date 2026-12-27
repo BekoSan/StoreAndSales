@@ -38,6 +38,7 @@
             this.copyrightLabel = new System.Windows.Forms.Label();
             this.storePreviewButton = new System.Windows.Forms.Button();
             this.usersButton = new System.Windows.Forms.Button();
+            this.rolesButton = new System.Windows.Forms.Button();
             this.signOutButton = new System.Windows.Forms.Button();
             this.backupFormButton = new System.Windows.Forms.Button();
             this.userLogsButton = new System.Windows.Forms.Button();
@@ -191,6 +192,22 @@
             this.usersButton.UseVisualStyleBackColor = false;
             this.usersButton.Click += new System.EventHandler(this.usersButton_Click);
             // 
+            // rolesButton
+            // 
+            this.rolesButton.BackColor = System.Drawing.Color.White;
+            this.rolesButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(82)))), ((int)(((byte)(46)))));
+            this.rolesButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(251)))), ((int)(((byte)(234)))));
+            this.rolesButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rolesButton.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
+            this.rolesButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.rolesButton.Location = new System.Drawing.Point(341, 353);
+            this.rolesButton.Name = "rolesButton";
+            this.rolesButton.Size = new System.Drawing.Size(118, 33);
+            this.rolesButton.TabIndex = 20;
+            this.rolesButton.Text = "الصلاحيات";
+            this.rolesButton.UseVisualStyleBackColor = false;
+            this.rolesButton.Click += new System.EventHandler(this.rolesButton_Click);
+            // 
             // signOutButton
             // 
             this.signOutButton.BackColor = System.Drawing.Color.White;
@@ -306,6 +323,7 @@
             this.Controls.Add(this.backupFormButton);
             this.Controls.Add(this.signOutButton);
             this.Controls.Add(this.usersButton);
+            this.Controls.Add(this.rolesButton);
             this.Controls.Add(this.storePreviewButton);
             this.Controls.Add(this.copyrightLabel);
             this.Controls.Add(this.unitsButton);
@@ -343,6 +361,7 @@
         private System.Windows.Forms.Label copyrightLabel;
         private System.Windows.Forms.Button storePreviewButton;
         private System.Windows.Forms.Button usersButton;
+        private System.Windows.Forms.Button rolesButton;
         private System.Windows.Forms.Button signOutButton;
         private System.Windows.Forms.Button backupFormButton;
         private System.Windows.Forms.Button userLogsButton;

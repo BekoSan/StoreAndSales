@@ -740,6 +740,7 @@ namespace StoreAndSalesUI.Forms
 
         private void returnButton_Click(object sender, EventArgs e)
         {
+            if (!UserSession.Require(Permission.SaleReturns)) return;
 
             new SaleReturnForm(_sale.Id, customersComboBox.SelectedValue.ToString().ParseToInt(),
             customersComboBox.Text, LoginDataHelper.UserId, storesComboBox.SelectedValue.ToString().ParseToInt(), _sale.Status).ShowDialog();

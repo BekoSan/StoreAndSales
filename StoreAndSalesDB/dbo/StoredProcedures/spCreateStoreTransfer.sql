@@ -9,6 +9,9 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
+    IF dbo.fnUserHasPermission(@UserId, N'StoreTransfer') = 0
+        THROW 52001, N'ليس لديك صلاحية تنفيذ هذه العملية.', 1;
+
     IF @FromStoreId = @ToStoreId
         THROW 51000, N'لا يمكن ترحيل الأصناف إلى نفس المخزن.', 1;
 

@@ -8,6 +8,8 @@
 AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
+    IF dbo.fnUserHasPermission(@UserId, N'Vouchers') = 0
+        THROW 52001, N'ليس لديك صلاحية تنفيذ هذه العملية.', 1;
     IF @Amount IS NULL OR @Amount <= 0 THROW 50002, N'المبلغ يجب أن يكون أكبر من صفر', 1;
     IF @VoucherType NOT IN (N'R', N'P', N'C') THROW 50003, N'نوع سند غير معروف', 1;
     IF (@CustomerId IS NULL AND @SupplierId IS NULL) OR (@CustomerId IS NOT NULL AND @SupplierId IS NOT NULL)
