@@ -2,6 +2,7 @@
 using Microsoft.Win32;
 using MicroVisionTrailMaker;
 using StoreAndSalesUI.Forms;
+using StoreAndSalesUI.Helpers;
 using System;
 using System.IO;
 using System.Threading;
@@ -24,7 +25,8 @@ namespace StoreAndSalesUI
             {
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                CheckActivation();
+                if (DatabaseUpgrader.EnsureUpToDate())
+                    CheckActivation();
                 //Application.Run(new DashboardForm());
                 // تحرير الـ Mutex عند إغلاق التطبيق
                 mutex.ReleaseMutex();

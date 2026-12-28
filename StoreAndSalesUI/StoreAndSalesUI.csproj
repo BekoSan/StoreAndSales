@@ -243,6 +243,7 @@
     <Compile Include="Helpers\LoginDataHelper.cs" />
     <Compile Include="Helpers\Permission.cs" />
     <Compile Include="Helpers\UserSession.cs" />
+    <Compile Include="Helpers\DatabaseUpgrader.cs" />
     <Compile Include="Helpers\SaleInvoicePdfExporter.cs" />
     <Compile Include="Helpers\StoreDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -418,6 +419,21 @@
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- سكربتات ترقية القاعدة تُضمَّن داخل البرنامج. الإجراءات والدوال والعروض تُؤخذ من مشروع القاعدة نفسه -->
+  <ItemGroup>
+    <EmbeddedResource Include="Database\Migrations\*.sql">
+      <LogicalName>StoreAndSalesDb.Migrations.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\StoreAndSalesDB\dbo\Views\*.sql">
+      <LogicalName>StoreAndSalesDb.Repeatable.1_Views.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\StoreAndSalesDB\dbo\Functions\*.sql">
+      <LogicalName>StoreAndSalesDb.Repeatable.2_Functions.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\StoreAndSalesDB\dbo\StoredProcedures\*.sql">
+      <LogicalName>StoreAndSalesDb.Repeatable.3_Procedures.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
