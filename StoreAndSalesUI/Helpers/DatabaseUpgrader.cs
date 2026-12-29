@@ -60,13 +60,68 @@ namespace StoreAndSalesUI.Helpers
             catch (Exception ex)
             {
                 UsefulMethods.LogException(ex);
-                string message = "تعذّر تحديث قاعدة البيانات، وتم التراجع عن كل التغييرات (بياناتك لم تتأثر).\n\n" + ex.Message;
-                if (backupPath != null)
-                    message += "\n\nنسخة احتياطية أُخذت قبل المحاولة:\n" + backupPath;
-                message += "\n\nسيُغلق البرنامج. تواصل مع الدعم الفني وأرسل ملف log.txt.";
+
+                string message = VersionMismatchMessage(ex);
+                if (message == null)
+                {
+                    message = "تعذّر تحديث قاعدة البيانات، وتم التراجع عن كل التغييرات (بياناتك لم تتأثر).\n\n" + ex.Message;
+                    if (backupPath != null)
+                        message += "\n\nنسخة احتياطية أُخذت قبل المحاولة:\n" + backupPath;
+                    message += "\n\nسيُغلق البرنامج. تواصل مع الدعم الفني وأرسل ملف log.txt.";
+                }
+
                 MessageBox.Show(message, "تحديث قاعدة البيانات", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
+        }
+
+        private static readonly Regex DbVersionError = new Regex(
+            @"version (\d+)\. This server supports version (\d+)", RegexOptions.IgnoreCase);
+
+        private static string SqlServerName(int internalVersion)
+        {
+            switch (internalVersion)
+            {
+                case 706: return "SQL Server 2012";
+                case 782: return "SQL Server 2014";
+                case 852: return "SQL Server 2016";
+                case 869: return "SQL Server 2017";
+                case 904: return "SQL Server 2019";
+                case 957: return "SQL Server 2022";
+                default: return "إصدار داخلي " + internalVersion;
+            }
+        }
+
+        // الخطأ 948: ملف القاعدة أنشئ بمحرّك أحدث من المحرّك الذي يحاول فتحه (لا تراجع للأقدم).
+        // لم يبدأ أي تغيير هنا، لذلك لا نقول إننا "تراجعنا" عن شيء.
+        private static string VersionMismatchMessage(Exception ex)
+        {
+            for (Exception e = ex; e != null; e = e.InnerException)
+            {
+                var sql = e as SqlException;
+                if (sql == null) continue;
+
+                foreach (SqlError error in sql.Errors)
+                {
+                    if (error.Number != 948) continue;
+
+                    string details = "";
+                    Match m = DbVersionError.Match(error.Message ?? "");
+                    if (m.Success)
+                    {
+                        int fileVersion = int.Parse(m.Groups[1].Value);
+                        int serverVersion = int.Parse(m.Groups[2].Value);
+                        details = "\n\nملف القاعدة أُنشئ بمحرّك: " + SqlServerName(fileVersion) +
+                                  "\nالمحرّك المثبّت يفتح حتى: " + SqlServerName(serverVersion);
+                    }
+
+                    return "ملف قاعدة البيانات أحدث من محرّك SQL Server LocalDB على هذا الجهاز، فلا يمكن فتحه." + details +
+                           "\n\nلم يتغيّر شيء في بياناتك." +
+                           "\n\nالحل: أنشئ ملف القاعدة بمحرّك أقدم أو بنفس إصدار محرّك العميل، أو غيّر اسم النسخة (Server=) في ملف StoreAndSalesApp.exe.config إلى نسخة LocalDB أحدث." +
+                           "\n\nسيُغلق البرنامج.";
+                }
+            }
+            return null;
         }
 
         private static void Run(Action<string> onBackup)

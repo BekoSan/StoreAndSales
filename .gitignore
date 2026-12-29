@@ -338,3 +338,7 @@ ASALocalRun/
 
 # BeatPulse healthcheck temp database
 healthchecksdb
+
+# المثبّت: ملفات كبيرة وبيانات لا تُرفع
+installer/payload/
+installer/Output/
