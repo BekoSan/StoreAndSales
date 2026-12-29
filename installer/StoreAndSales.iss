@@ -92,6 +92,7 @@ english.ButtonBrowse=استعراض...
 [CustomMessages]
 NeedDotNet=يتطلب البرنامج .NET Framework 4.7.1 أو أحدث. ثبّته من موقع مايكروسوفت ثم أعد تشغيل المثبّت.
 NeedLocalDb=لم يُعثر على SQL Server LocalDB (الإصدار {#MinLocalDbMajor}.0 أو أحدث) على هذا الجهاز.%nثبّته (SqlLocalDB.msi من SQL Server Express 2022) ثم أعد تشغيل المثبّت، أو ضع الملف في installer\payload\prereq قبل بناء المثبّت.
+NeedLocalDb=لم يُعثر على SQL Server LocalDB (إصدار 2016 أو أحدث) على هذا الجهاز.%nثبّته (SqlLocalDB.msi من SQL Server Express 2022) ثم أعد تشغيل المثبّت، أو ضع الملف في installer\payload\prereq قبل بناء المثبّت.
 NeedCrystal=لم يُعثر على Crystal Reports Runtime (13.0.4000) على هذا الجهاز، وهو لازم للتقارير والفواتير.%nثبّته ثم أعد تشغيل المثبّت، أو ضع ملف MSI المناسب في installer\payload\prereq قبل بناء المثبّت.
 InstallingLocalDb=جاري تثبيت SQL Server LocalDB...
 InstallingCrystal=جاري تثبيت Crystal Reports Runtime...
@@ -155,6 +156,7 @@ begin
 end;
 
 // LocalDB بالإصدار الأدنى المطلوب (13 على الأقل لأن مُرقّي القاعدة يستخدم CREATE OR ALTER)
+// LocalDB بإصدار 13 (2016) أو أحدث، وهو الحد الذي يشترطه مُرقّي قاعدة البيانات (CREATE OR ALTER)
 function IsLocalDbInstalled(): Boolean;
 var
   Versions: TArrayOfString;
@@ -167,6 +169,7 @@ begin
     begin
       Major := StrToIntDef(Copy(Versions[I], 1, Pos('.', Versions[I]) - 1), 0);
       if Major >= {#MinLocalDbMajor} then Result := True;
+      if Major >= 13 then Result := True;
     end;
   end;
 end;
@@ -235,7 +238,7 @@ begin
     // نسخة من إعدادات العميل قبل أن تُستبدل بإعدادات الإصدار الجديد
     ConfigFile := ExpandConstant('{app}\{#AppExe}.config');
     if FileExists(ConfigFile) then
-      FileCopy(ConfigFile, ConfigFile + '.' + GetDateTimeString('yyyymmdd_hhnnss', #0, #0) + '.bak', False);
+      CopyFile(ConfigFile, ConfigFile + '.' + GetDateTimeString('yyyymmdd_hhnnss', #0, #0) + '.bak', False);
   end;
 end;
 
