@@ -68,3 +68,11 @@
     StoreAndSales-Setup-1.0.0.0-update.exe /VERYSILENT /SUPPRESSMSGBOXES /DIR="C:\StoreAndSales"
 
 للتحديث اختر مجلد البرنامج الحالي نفسه ليبقى ملف القاعدة والتفعيل.
+
+## Visual C++ Redistributable
+
+البرنامج و LocalDB يحتاجان `VCRUNTIME140_1.dll` من **Microsoft Visual C++ Redistributable 2015-2022 (x64)**. يفحص المثبّت وجودها (مفتاح `HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\X64` أو الملف في System32) ويثبّتها تلقائياً إن وُجد الملف:
+
+    installer\payload\prereq\vc_redist.x64.exe      <- من https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+إن غاب الملف وكانت الحزمة ناقصة عند العميل أوقف المثبّت التثبيت برسالة توضح الرابط.

@@ -33,6 +33,9 @@
   #endif
 #endif
 
+#ifexist "payload\prereq\vc_redist.x64.exe"
+  #define HasVcRedist
+#endif
 #ifexist "payload\prereq\SqlLocalDB.msi"
   #define HasLocalDbMsi
 #endif
@@ -92,7 +95,8 @@ english.ButtonBrowse=استعراض...
 [CustomMessages]
 NeedDotNet=يتطلب البرنامج .NET Framework 4.7.1 أو أحدث. ثبّته من موقع مايكروسوفت ثم أعد تشغيل المثبّت.
 NeedLocalDb=لم يُعثر على SQL Server LocalDB (الإصدار {#MinLocalDbMajor}.0 أو أحدث) على هذا الجهاز.%nثبّته (SqlLocalDB.msi من SQL Server Express 2022) ثم أعد تشغيل المثبّت، أو ضع الملف في installer\payload\prereq قبل بناء المثبّت.
-NeedLocalDb=لم يُعثر على SQL Server LocalDB (إصدار 2016 أو أحدث) على هذا الجهاز.%nثبّته (SqlLocalDB.msi من SQL Server Express 2022) ثم أعد تشغيل المثبّت، أو ضع الملف في installer\payload\prereq قبل بناء المثبّت.
+NeedVcRedist=لم يُعثر على Microsoft Visual C++ Redistributable 2015-2022 (x64) على هذا الجهاز، وهو لازم لتشغيل البرنامج وSQL Server LocalDB.%nيُثبَّت تلقائياً إن وُجد vc_redist.x64.exe في installer\\payload\\prereq، وإلا ثبّته من aka.ms/vs/17/release/vc_redist.x64.exe ثم أعد تشغيل المثبّت.
+InstallingVcRedist=جاري تثبيت Visual C++ Redistributable...
 NeedCrystal=لم يُعثر على Crystal Reports Runtime (13.0.4000) على هذا الجهاز، وهو لازم للتقارير والفواتير.%nثبّته ثم أعد تشغيل المثبّت، أو ضع ملف MSI المناسب في installer\payload\prereq قبل بناء المثبّت.
 InstallingLocalDb=جاري تثبيت SQL Server LocalDB...
 InstallingCrystal=جاري تثبيت Crystal Reports Runtime...
@@ -117,6 +121,9 @@ Source: "{#BuildDir}\*"; DestDir: "{app}"; Excludes: "*.pdb,*.vshost.*,DB\*,Back
 Source: "payload\DB\*"; DestDir: "{app}\DB"; Flags: uninsneveruninstall; Permissions: users-modify; Check: FreshInstall
 #endif
 
+#ifdef HasVcRedist
+Source: "payload\prereq\vc_redist.x64.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedVcRedist
+#endif
 #ifdef HasLocalDbMsi
 Source: "payload\prereq\SqlLocalDB.msi"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedLocalDb
 #endif
@@ -132,6 +139,10 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
+#ifdef HasVcRedist
+; cmd ... & exit /b 0: الرمز 3010 (يلزم إعادة تشغيل) لا يُعد فشلاً
+Filename: "{cmd}"; Parameters: "/c """"{tmp}\vc_redist.x64.exe"" /install /quiet /norestart & exit /b 0"""; StatusMsg: "{cm:InstallingVcRedist}"; Flags: runhidden waituntilterminated; Check: NeedVcRedist
+#endif
 #ifdef HasLocalDbMsi
 Filename: "msiexec.exe"; Parameters: "/i ""{tmp}\SqlLocalDB.msi"" /qn /norestart IACCEPTSQLLOCALDBLICENSETERMS=YES"; StatusMsg: "{cm:InstallingLocalDb}"; Flags: waituntilterminated; Check: NeedLocalDb
 #endif
@@ -179,6 +190,21 @@ begin
   Result := DirExists(ExpandConstant('{win}\Microsoft.NET\assembly\GAC_MSIL\CrystalDecisions.CrystalReports.Engine\v4.0_13.0.4000.0__692fbea5521e1304'));
 end;
 
+// الحزمة تضع المفتاح Installed = 1 وتضع VCRUNTIME140_1.dll في System32. نتحقق من الاثنين
+function IsVcRedistInstalled(): Boolean;
+var
+  Installed: Cardinal;
+begin
+  Result := (RegQueryDWordValue(HKLM64, 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\X64', 'Installed', Installed)
+             and (Installed = 1))
+            or FileExists(ExpandConstant('{sys}\VCRUNTIME140_1.dll'));
+end;
+
+function NeedVcRedist(): Boolean;
+begin
+  Result := not IsVcRedistInstalled();
+end;
+
 function NeedLocalDb(): Boolean;
 begin
   Result := not IsLocalDbInstalled();
@@ -210,6 +236,11 @@ begin
   Result := '';
   IsFreshInstall := not FileExists(ExpandConstant('{app}\DB\ProStoreAndSalesDB.mdf'));
 
+#ifndef HasVcRedist
+  if not IsVcRedistInstalled() then
+    Result := CustomMessage('NeedVcRedist');
+#endif
+
 #ifndef HasLocalDbMsi
   if not IsLocalDbInstalled() then
     Result := CustomMessage('NeedLocalDb');
@@ -238,7 +269,7 @@ begin
     // نسخة من إعدادات العميل قبل أن تُستبدل بإعدادات الإصدار الجديد
     ConfigFile := ExpandConstant('{app}\{#AppExe}.config');
     if FileExists(ConfigFile) then
-      CopyFile(ConfigFile, ConfigFile + '.' + GetDateTimeString('yyyymmdd_hhnnss', #0, #0) + '.bak', False);
+      FileCopy(ConfigFile, ConfigFile + '.' + GetDateTimeString('yyyymmdd_hhnnss', #0, #0) + '.bak', False);
   end;
 end;
 
