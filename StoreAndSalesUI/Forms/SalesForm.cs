@@ -1,10 +1,12 @@
-﻿using StoreAndSalesLibrary.DataAccess;
-using StoreAndSalesLibrary.Calculations;
+﻿using StoreAndSalesLibrary.Calculations;
+using StoreAndSalesLibrary.DataAccess;
 using StoreAndSalesLibrary.Models;
 using StoreAndSalesUI.Helpers;
 using StoreAndSalesUI.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -49,6 +51,21 @@ namespace StoreAndSalesUI.Forms
         #endregion
 
         #region Private Methods
+
+        private void TestNewInvoice()
+        {
+            int saleId = _sale.Id;   // رقم فاتورة موجودة في القاعدة
+            string folder = @"C:\Temp\InvoiceTest";
+            Directory.CreateDirectory(folder);
+
+            // الجديدة (FastReport)
+            var ds = SaleInvoicePdfExporter.LoadReportData(new List<int> { saleId });
+            string newPath = SaleInvoiceRenderer.RenderHtml(ds, saleId, Path.Combine(folder, "new.html"));
+            Process.Start(newPath);
+
+            // القديمة (Crystal): استخدم المسار نفسه الذي تستخدمه اليوم لطباعة الفاتورة
+            // مثلاً: افتح ShowReportForm لرقم الفاتورة نفسه، أو صدّرها بالزر الحالي إلى PDF
+        }
 
         private void LoadCustomers()
         {
@@ -523,9 +540,10 @@ namespace StoreAndSalesUI.Forms
 
         private void ViewSaleReport()
         {
-            ShowReportForm reportViewerForm = new ShowReportForm();
-            reportViewerForm.GetSaleId(_sale.Id);
-            reportViewerForm.ShowDialog();
+            //ShowReportForm reportViewerForm = new ShowReportForm();
+            //reportViewerForm.GetSaleId(_sale.Id);
+            //reportViewerForm.ShowDialog();
+            TestNewInvoice();
         }
 
         #endregion

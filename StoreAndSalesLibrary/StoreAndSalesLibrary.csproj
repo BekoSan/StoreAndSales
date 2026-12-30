@@ -55,6 +55,7 @@
     <Compile Include="DataAccess\StoreTransferData.cs" />
     <Compile Include="Calculations\SaleCalculator.cs" />
     <Compile Include="DataAccess\RoleData.cs" />
+    <Compile Include="Reports\SaleInvoiceMapper.cs" />
     <Compile Include="DataAccess\UserLogData.cs" />
     <Compile Include="DataAccess\PurchaseData.cs" />
     <Compile Include="DataAccess\PurchaseDetailData.cs" />

@@ -160,7 +160,7 @@ namespace StoreAndSalesUI.Helpers
         /// نفس الجداول التي يستخدمها ShowReportForm.FillReport، لكن جدولا Sale و SaleDetail
         /// محمّلان فقط للفواتير المطلوبة بدل تحميل الجدول كاملاً.
         /// </summary>
-        private static StoreDataSet LoadReportData(List<int> saleIds)
+        internal static StoreDataSet LoadReportData(List<int> saleIds)
         {
             string connectionString = ConfigurationManager
                 .ConnectionStrings[UsefulMethods.ConnectionStringName()].ConnectionString;

@@ -244,6 +244,7 @@
     <Compile Include="Helpers\Permission.cs" />
     <Compile Include="Helpers\UserSession.cs" />
     <Compile Include="Helpers\DatabaseUpgrader.cs" />
+    <Compile Include="Helpers\SaleInvoiceRenderer.cs" />
     <Compile Include="Helpers\SaleInvoicePdfExporter.cs" />
     <Compile Include="Helpers\StoreDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -401,6 +402,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <EmbeddedResource Include="Reports\ItemMovement.frx" />
+    <EmbeddedResource Include="Reports\SaleInvoice.frx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
