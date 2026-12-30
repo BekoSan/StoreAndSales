@@ -1,4 +1,5 @@
 ﻿using StoreAndSalesLibrary.DataAccess;
+using StoreAndSalesLibrary.Calculations;
 using StoreAndSalesLibrary.Models;
 using StoreAndSalesUI.Helpers;
 using StoreAndSalesUI.Interfaces;
@@ -80,13 +81,12 @@ namespace StoreAndSalesUI.Forms
         {
             _sale.CustomerId = (customersComboBox.SelectedValue == null) ? 0 : customersComboBox.SelectedValue.ToString().ParseToInt();
             _sale.StoreId = GetSelectedStoreId();
-            _sale.Total = (_disscount == 0 ? _totalCost : _totalCost - _disscount); //totalTextBox.Text.ParseToDecimal();
+            _sale.Total = SaleCalculator.NetTotal(_totalCost, _disscount);
             _sale.Disscount = _disscount;
             _sale.Notes = notesTextBox.Text;
             _sale.PaymentType = paymentTypeCheckBox.Checked;
             _sale.IsDisscount = isDisscountCheckBox.Checked;
-            _sale.Status = (disscountTextBox.Text.ParseToDecimal() != 0
-               && !isDisscountCheckBox.Checked ? false : true); ;
+            _sale.Status = SaleCalculator.IsSettled(disscountTextBox.Text.ParseToDecimal(), isDisscountCheckBox.Checked);
             _sale.UserId = LoginDataHelper.UserId;
 
             CollectSaleDetails();
@@ -141,15 +141,16 @@ namespace StoreAndSalesUI.Forms
 
         private void CalculateTotalCost()
         {
-            _totalCost = 0;
-
+            var lines = new List<SaleLine>();
             foreach (DataGridViewRow row in saleDetailsDataGridView.Rows)
             {
-                int quantity = row.Cells[3].Value.ToString().ParseToInt();
-                decimal price = row.Cells[4].Value.ToString().ParseToDecimal();
-
-                _totalCost += (quantity * price);
+                lines.Add(new SaleLine
+                {
+                    Quantity = row.Cells[3].Value.ToString().ParseToInt(),
+                    Price = row.Cells[4].Value.ToString().ParseToDecimal()
+                });
             }
+            _totalCost = SaleCalculator.Subtotal(lines);
         }
 
         private void UpdateLineTotal(DataGridViewRow row)
@@ -161,7 +162,7 @@ namespace StoreAndSalesUI.Forms
 
             int quantity = Convert.ToString(row.Cells[3].Value).ParseToInt();
             decimal price = Convert.ToString(row.Cells[4].Value).ParseToDecimal();
-            row.Cells["lineTotalColumn"].Value = quantity * price;
+            row.Cells["lineTotalColumn"].Value = SaleCalculator.LineTotal(quantity, price);
         }
 
         private void UpdateAllLineTotals()
@@ -188,7 +189,7 @@ namespace StoreAndSalesUI.Forms
             decimal totalAfterDisscount;
 
             _disscount = disscountTextBox.Text.ParseToDecimal();
-            totalAfterDisscount = _totalCost - _disscount;
+            totalAfterDisscount = SaleCalculator.PreviewTotal(_totalCost, _disscount);
             if (_totalCost == 0) return;
             PreviewTotalCost(totalAfterDisscount);
         }

@@ -53,6 +53,7 @@
     <Compile Include="DataAccess\PostingData.cs" />
     <Compile Include="DataAccess\StoreData.cs" />
     <Compile Include="DataAccess\StoreTransferData.cs" />
+    <Compile Include="Calculations\SaleCalculator.cs" />
     <Compile Include="DataAccess\RoleData.cs" />
     <Compile Include="DataAccess\UserLogData.cs" />
     <Compile Include="DataAccess\PurchaseData.cs" />
