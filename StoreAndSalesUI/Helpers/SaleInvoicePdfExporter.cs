@@ -88,14 +88,11 @@ namespace StoreAndSalesUI.Helpers
             HashSet<string> usedNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             List<int> saleIds = sales.Select(s => s.SaleId).Distinct().ToList();
 
-            SaleReport report = null;
             StoreDataSet dataSet = null;
 
             try
             {
                 dataSet = LoadReportData(saleIds);
-
-                report = new SaleReport();
 
                 for (int i = 0; i < sales.Count; i++)
                 {
@@ -121,11 +118,7 @@ namespace StoreAndSalesUI.Helpers
 
                     try
                     {
-                        // إعادة ربط مصدر البيانات قبل كل تصدير تضمن إعادة توليد التقرير
-                        // بقيمة الباراميتر الجديدة بدلاً من إعادة إخراج آخر فاتورة.
-                        report.SetDataSource(dataSet);
-                        report.SetParameterValue(0, sale.SaleId);
-                        report.ExportToDisk(ExportFormatType.PortableDocFormat, fullPath);
+                        SaleInvoiceRenderer.RenderHtml(dataSet, sale.SaleId, fullPath);
                         result.Succeeded++;
                     }
                     catch (Exception ex)
@@ -136,12 +129,6 @@ namespace StoreAndSalesUI.Helpers
             }
             finally
             {
-                if (report != null)
-                {
-                    try { report.Close(); } catch { }
-                    try { report.Dispose(); } catch { }
-                }
-
                 if (dataSet != null)
                 {
                     try { dataSet.Dispose(); } catch { }

@@ -2,6 +2,7 @@
 using CrystalDecisions.Shared;
 using CrystalDecisions.Windows.Forms;
 using StoreAndSalesUI.Helpers;
+using System.IO;
 using StoreAndSalesUI.Interfaces;
 using StoreAndSalesUI.Reports;
 using System;
@@ -73,6 +74,21 @@ namespace StoreAndSalesUI.Forms
             }
         }
 
+        /// <summary>يعرض الفاتورة كملف HTML في المتصفح (بدل عارض Crystal)</summary>
+        private void ShowSaleInvoice(int saleId)
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "StoreAndSalesReports");
+            Directory.CreateDirectory(folder);
+            string path = Path.Combine(folder, "Sale_" + saleId + ".html");
+
+            using (StoreDataSet ds = SaleInvoicePdfExporter.LoadReportData(new List<int> { saleId }))
+            {
+                SaleInvoiceRenderer.RenderHtml(ds, saleId, path);
+            }
+            System.Diagnostics.Process.Start(path);
+            Close();
+        }
+
         public void FillReport(ReportDocument reportObj, Dictionary<string, string> queriesAndTables,int parameterValue)
         {
             string connectionString = ConfigurationManager.ConnectionStrings[UsefulMethods.ConnectionStringName()].ConnectionString;
@@ -139,7 +155,8 @@ namespace StoreAndSalesUI.Forms
                 { "Select * From Unit","Unit"}
             };
                 //ViewReport(_saleReport, _saleId);
-                FillReport(_saleReport, tables, _saleId);
+                ShowSaleInvoice(_saleId);
+                return;
             }
             else if (_supplierId  != 0)
             {
