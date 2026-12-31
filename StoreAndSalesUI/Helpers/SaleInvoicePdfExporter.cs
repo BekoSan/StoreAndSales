@@ -118,7 +118,7 @@ namespace StoreAndSalesUI.Helpers
 
                     try
                     {
-                        SaleInvoiceRenderer.RenderHtml(dataSet, sale.SaleId, fullPath);
+                        SaleInvoiceRenderer.RenderPdf(dataSet, sale.SaleId, fullPath);
                         result.Succeeded++;
                     }
                     catch (Exception ex)

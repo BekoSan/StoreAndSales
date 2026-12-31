@@ -52,21 +52,6 @@ namespace StoreAndSalesUI.Forms
 
         #region Private Methods
 
-        private void TestNewInvoice()
-        {
-            int saleId = _sale.Id;   // رقم فاتورة موجودة في القاعدة
-            string folder = @"C:\Temp\InvoiceTest";
-            Directory.CreateDirectory(folder);
-
-            // الجديدة (FastReport)
-            var ds = SaleInvoicePdfExporter.LoadReportData(new List<int> { saleId });
-            string newPath = SaleInvoiceRenderer.RenderHtml(ds, saleId, Path.Combine(folder, "new.html"));
-            Process.Start(newPath);
-
-            // القديمة (Crystal): استخدم المسار نفسه الذي تستخدمه اليوم لطباعة الفاتورة
-            // مثلاً: افتح ShowReportForm لرقم الفاتورة نفسه، أو صدّرها بالزر الحالي إلى PDF
-        }
-
         private void LoadCustomers()
         {
             _customers = _customerData.GetAllCustomers();
@@ -540,10 +525,9 @@ namespace StoreAndSalesUI.Forms
 
         private void ViewSaleReport()
         {
-            //ShowReportForm reportViewerForm = new ShowReportForm();
-            //reportViewerForm.GetSaleId(_sale.Id);
-            //reportViewerForm.ShowDialog();
-            TestNewInvoice();
+            ShowReportForm reportViewerForm = new ShowReportForm();
+            reportViewerForm.GetSaleId(_sale.Id);
+            reportViewerForm.ShowDialog();
         }
 
         #endregion
