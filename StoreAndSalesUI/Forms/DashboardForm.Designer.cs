@@ -46,6 +46,28 @@
             this.storesButton = new System.Windows.Forms.Button();
             this.storeTransferButton = new System.Windows.Forms.Button();
             this.treasuryButton = new System.Windows.Forms.Button();
+            this.mainMenu = new System.Windows.Forms.MenuStrip();
+            this.menuTreasury = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu1Group = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu2Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu3Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu2Group = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu4Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu5Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu3Group = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu6Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu7Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu4Group = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu8Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu9Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu10Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu5Group = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu11Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu12Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu13Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu14Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.menu15Item = new System.Windows.Forms.ToolStripMenuItem();
+            this.mainMenu.SuspendLayout();
             this.SuspendLayout();
             // 
             // salesButton
@@ -310,6 +332,192 @@
             this.treasuryButton.UseVisualStyleBackColor = false;
             this.treasuryButton.Click += new System.EventHandler(this.treasuryButton_Click);
             // 
+            // mainMenu
+            // 
+            this.mainMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.mainMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuTreasury,
+            this.menu1Group,
+            this.menu2Group,
+            this.menu3Group,
+            this.menu4Group,
+            this.menu5Group});
+            this.mainMenu.Location = new System.Drawing.Point(0, 0);
+            this.mainMenu.Name = "mainMenu";
+            this.mainMenu.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.mainMenu.Size = new System.Drawing.Size(800, 30);
+            this.mainMenu.TabIndex = 17;
+            this.mainMenu.Visible = false;
+            // 
+            // menuTreasury
+            // 
+            this.menuTreasury.Name = "menuTreasury";
+            this.menuTreasury.Size = new System.Drawing.Size(67, 26);
+            this.menuTreasury.Tag = "treasuryButton";
+            this.menuTreasury.Text = "اليومية";
+            this.menuTreasury.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu1Group
+            // 
+            this.menu1Group.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menu2Item,
+            this.menu3Item});
+            this.menu1Group.Name = "menu1Group";
+            this.menu1Group.Size = new System.Drawing.Size(68, 26);
+            this.menu1Group.Text = "الفواتير";
+            // 
+            // menu2Item
+            // 
+            this.menu2Item.Name = "menu2Item";
+            this.menu2Item.Size = new System.Drawing.Size(158, 26);
+            this.menu2Item.Tag = "salesButton";
+            this.menu2Item.Text = "المبيعات";
+            this.menu2Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu3Item
+            // 
+            this.menu3Item.Name = "menu3Item";
+            this.menu3Item.Size = new System.Drawing.Size(158, 26);
+            this.menu3Item.Tag = "purchasesButton";
+            this.menu3Item.Text = "المشتريات";
+            this.menu3Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu2Group
+            // 
+            this.menu2Group.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menu4Item,
+            this.menu5Item});
+            this.menu2Group.Name = "menu2Group";
+            this.menu2Group.Size = new System.Drawing.Size(132, 26);
+            this.menu2Group.Text = "الديون والمديونية";
+            // 
+            // menu4Item
+            // 
+            this.menu4Item.Name = "menu4Item";
+            this.menu4Item.Size = new System.Drawing.Size(224, 26);
+            this.menu4Item.Tag = "customersButton";
+            this.menu4Item.Text = "العمــلاء";
+            this.menu4Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu5Item
+            // 
+            this.menu5Item.Name = "menu5Item";
+            this.menu5Item.Size = new System.Drawing.Size(224, 26);
+            this.menu5Item.Tag = "suppliersButton";
+            this.menu5Item.Text = "الموردين";
+            this.menu5Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu3Group
+            // 
+            this.menu3Group.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menu6Item,
+            this.menu7Item});
+            this.menu3Group.Name = "menu3Group";
+            this.menu3Group.Size = new System.Drawing.Size(75, 26);
+            this.menu3Group.Text = "الأصناف";
+            // 
+            // menu6Item
+            // 
+            this.menu6Item.Name = "menu6Item";
+            this.menu6Item.Size = new System.Drawing.Size(191, 26);
+            this.menu6Item.Tag = "itemsButton";
+            this.menu6Item.Text = "الأصنــاف";
+            this.menu6Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu7Item
+            // 
+            this.menu7Item.Name = "menu7Item";
+            this.menu7Item.Size = new System.Drawing.Size(191, 26);
+            this.menu7Item.Tag = "unitsButton";
+            this.menu7Item.Text = "وحدات الأصناف";
+            this.menu7Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu4Group
+            // 
+            this.menu4Group.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menu8Item,
+            this.menu9Item,
+            this.menu10Item});
+            this.menu4Group.Name = "menu4Group";
+            this.menu4Group.Size = new System.Drawing.Size(70, 26);
+            this.menu4Group.Text = "المخازن";
+            // 
+            // menu8Item
+            // 
+            this.menu8Item.Name = "menu8Item";
+            this.menu8Item.Size = new System.Drawing.Size(199, 26);
+            this.menu8Item.Tag = "storesButton";
+            this.menu8Item.Text = "المخازن";
+            this.menu8Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu9Item
+            // 
+            this.menu9Item.Name = "menu9Item";
+            this.menu9Item.Size = new System.Drawing.Size(199, 26);
+            this.menu9Item.Tag = "storeTransferButton";
+            this.menu9Item.Text = "ترحيل الأصناف";
+            this.menu9Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu10Item
+            // 
+            this.menu10Item.Name = "menu10Item";
+            this.menu10Item.Size = new System.Drawing.Size(199, 26);
+            this.menu10Item.Tag = "storePreviewButton";
+            this.menu10Item.Text = "إستعراض المخزن";
+            this.menu10Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu5Group
+            // 
+            this.menu5Group.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menu11Item,
+            this.menu12Item,
+            this.menu13Item,
+            this.menu14Item,
+            this.menu15Item});
+            this.menu5Group.Name = "menu5Group";
+            this.menu5Group.Size = new System.Drawing.Size(63, 26);
+            this.menu5Group.Text = "النظام";
+            // 
+            // menu11Item
+            // 
+            this.menu11Item.Name = "menu11Item";
+            this.menu11Item.Size = new System.Drawing.Size(202, 26);
+            this.menu11Item.Tag = "usersButton";
+            this.menu11Item.Text = "إدارة المستخدمين";
+            this.menu11Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu12Item
+            // 
+            this.menu12Item.Name = "menu12Item";
+            this.menu12Item.Size = new System.Drawing.Size(202, 26);
+            this.menu12Item.Tag = "rolesButton";
+            this.menu12Item.Text = "الصلاحيات";
+            this.menu12Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu13Item
+            // 
+            this.menu13Item.Name = "menu13Item";
+            this.menu13Item.Size = new System.Drawing.Size(202, 26);
+            this.menu13Item.Tag = "userLogsButton";
+            this.menu13Item.Text = "سجلات الإستخدام";
+            this.menu13Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu14Item
+            // 
+            this.menu14Item.Name = "menu14Item";
+            this.menu14Item.Size = new System.Drawing.Size(202, 26);
+            this.menu14Item.Tag = "backupFormButton";
+            this.menu14Item.Text = "نسخ إحتياطي";
+            this.menu14Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
+            // menu15Item
+            // 
+            this.menu15Item.Name = "menu15Item";
+            this.menu15Item.Size = new System.Drawing.Size(202, 26);
+            this.menu15Item.Tag = "signOutButton";
+            this.menu15Item.Text = "تسجيل الخروج";
+            this.menu15Item.Click += new System.EventHandler(this.menuItem_Click);
+            // 
             // DashboardForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 21F);
@@ -318,6 +526,7 @@
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.ClientSize = new System.Drawing.Size(800, 473);
             this.Controls.Add(this.treasuryButton);
+            this.Controls.Add(this.mainMenu);
             this.Controls.Add(this.titleLabel);
             this.Controls.Add(this.userLogsButton);
             this.Controls.Add(this.backupFormButton);
@@ -337,6 +546,7 @@
             this.Font = new System.Drawing.Font("Arial", 11F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MainMenuStrip = this.mainMenu;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "DashboardForm";
@@ -346,6 +556,8 @@
             this.Text = "نظام هاتسومي للمبيعات";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.DashboardForm_FormClosing);
             this.Load += new System.EventHandler(this.DashboardForm_Load);
+            this.mainMenu.ResumeLayout(false);
+            this.mainMenu.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -361,6 +573,27 @@
         private System.Windows.Forms.Label copyrightLabel;
         private System.Windows.Forms.Button storePreviewButton;
         private System.Windows.Forms.Button usersButton;
+        private System.Windows.Forms.MenuStrip mainMenu;
+        private System.Windows.Forms.ToolStripMenuItem menu10Item;
+        private System.Windows.Forms.ToolStripMenuItem menu11Item;
+        private System.Windows.Forms.ToolStripMenuItem menu12Item;
+        private System.Windows.Forms.ToolStripMenuItem menu13Item;
+        private System.Windows.Forms.ToolStripMenuItem menu14Item;
+        private System.Windows.Forms.ToolStripMenuItem menu15Item;
+        private System.Windows.Forms.ToolStripMenuItem menu2Item;
+        private System.Windows.Forms.ToolStripMenuItem menu3Item;
+        private System.Windows.Forms.ToolStripMenuItem menu4Item;
+        private System.Windows.Forms.ToolStripMenuItem menu5Item;
+        private System.Windows.Forms.ToolStripMenuItem menu6Item;
+        private System.Windows.Forms.ToolStripMenuItem menu7Item;
+        private System.Windows.Forms.ToolStripMenuItem menu8Item;
+        private System.Windows.Forms.ToolStripMenuItem menu9Item;
+        private System.Windows.Forms.ToolStripMenuItem menuTreasury;
+        private System.Windows.Forms.ToolStripMenuItem menu1Group;
+        private System.Windows.Forms.ToolStripMenuItem menu2Group;
+        private System.Windows.Forms.ToolStripMenuItem menu3Group;
+        private System.Windows.Forms.ToolStripMenuItem menu4Group;
+        private System.Windows.Forms.ToolStripMenuItem menu5Group;
         private System.Windows.Forms.Button rolesButton;
         private System.Windows.Forms.Button signOutButton;
         private System.Windows.Forms.Button backupFormButton;

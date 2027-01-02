@@ -14,6 +14,7 @@ namespace StoreAndSalesUI.Forms
         public DashboardForm(ILogout logout = null)
         {
             InitializeComponent();
+            ApplyMainMenuStyle();
             _loginForm = logout;
         }
 
@@ -52,6 +53,8 @@ namespace StoreAndSalesUI.Forms
                     ? UserSession.CanOpen(required)
                     : UserSession.IsAdmin;
             }
+
+            SyncMainMenu();
         }
 
         private void itemsButton_Click(object sender, EventArgs e)
